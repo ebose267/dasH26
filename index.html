@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Synthova Oil — Sales Dashboard</title>
+<title>Synthova Oil — Dashboard</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&family=Instrument+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -27,22 +27,16 @@
   --green-pale:#eaf5e6;
   --terra:     #c94f1d;
   --terra-pale:#fdeee8;
+  --blue:      #3949ab;
+  --blue-pale: #e8eaf6;
   --muted:     #7a7060;
   --muted2:    #a8a090;
   --white:     #ffffff;
-
-  --r-sm: 8px;
-  --r-md: 14px;
-  --r-lg: 20px;
-  --r-xl: 28px;
-
+  --r-sm: 8px; --r-md: 14px; --r-lg: 20px; --r-xl: 28px;
   --shadow: 0 1px 3px rgba(13,16,8,.06), 0 4px 16px rgba(13,16,8,.08);
   --shadow-md: 0 2px 8px rgba(13,16,8,.08), 0 8px 32px rgba(13,16,8,.10);
 }
 
-/* ══════════════════════════════════════
-   RESET
-══════════════════════════════════════ */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { font-size: 15px; }
 
@@ -54,8 +48,6 @@ body {
   min-height: 100vh;
   line-height: 1.5;
 }
-
-/* Subtle grid background */
 body::before {
   content: '';
   position: fixed; inset: 0; z-index: 0;
@@ -66,295 +58,154 @@ body::before {
   pointer-events: none;
 }
 
-/* ══════════════════════════════════════
-   LAYOUT
-══════════════════════════════════════ */
-.shell {
-  position: relative; z-index: 1;
-  max-width: 1380px;
-  margin: 0 auto;
-  padding: 0 24px 60px;
-}
+/* ── LAYOUT ── */
+.shell { position: relative; z-index: 1; max-width: 1380px; margin: 0 auto; padding: 0 24px 60px; }
 
-/* ══════════════════════════════════════
-   TOPBAR
-══════════════════════════════════════ */
+/* ── TOPBAR ── */
 .topbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 20px 0 28px;
-  border-bottom: 1px solid var(--border);
-  margin-bottom: 32px;
-  flex-wrap: wrap;
-  gap: 16px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 20px 0 0; flex-wrap: wrap; gap: 16px;
 }
-
-.brand {
-  display: flex; align-items: center; gap: 12px;
-}
+.brand { display: flex; align-items: center; gap: 12px; }
 .brand-dot {
   width: 36px; height: 36px;
   background: linear-gradient(135deg, var(--gold), var(--terra));
-  border-radius: 10px;
-  display: flex; align-items: center; justify-content: center;
+  border-radius: 10px; display: flex; align-items: center; justify-content: center;
   font-size: 1.1rem;
 }
-.brand h1 {
-  font-family: 'Syne', sans-serif;
-  font-weight: 800; font-size: 1.15rem;
-  color: var(--ink); letter-spacing: -0.02em;
-}
-.brand span {
-  font-weight: 400; font-size: 0.8rem;
-  color: var(--muted);
-  letter-spacing: 0.08em; text-transform: uppercase;
-  display: block; margin-top: -2px;
-}
+.brand h1 { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.15rem; color: var(--ink); letter-spacing: -0.02em; }
+.brand span { font-weight: 400; font-size: 0.8rem; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; display: block; margin-top: -2px; }
+.topbar-right { display: flex; align-items: center; gap: 12px; }
 
-.topbar-right {
-  display: flex; align-items: center; gap: 12px;
-}
+.period-pill { display: flex; background: var(--card); border: 1px solid var(--border); border-radius: 50px; padding: 3px; gap: 2px; }
+.period-btn { padding: 5px 14px; border: none; border-radius: 50px; font-family: 'Instrument Sans', sans-serif; font-size: 0.78rem; font-weight: 500; color: var(--muted); background: none; cursor: pointer; transition: all 0.2s; letter-spacing: 0.04em; }
+.period-btn.active { background: var(--ink); color: var(--white); }
 
-.period-pill {
-  display: flex;
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 50px;
-  padding: 3px;
-  gap: 2px;
-}
-.period-btn {
-  padding: 5px 14px;
-  border: none; border-radius: 50px;
-  font-family: 'Instrument Sans', sans-serif;
-  font-size: 0.78rem; font-weight: 500;
-  color: var(--muted); background: none;
-  cursor: pointer; transition: all 0.2s;
-  letter-spacing: 0.04em;
-}
-.period-btn.active {
-  background: var(--ink);
-  color: var(--white);
-}
-
-.refresh-btn {
-  display: flex; align-items: center; gap: 7px;
-  padding: 8px 16px;
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 50px;
-  font-family: 'Instrument Sans', sans-serif;
-  font-size: 0.78rem; font-weight: 500;
-  color: var(--muted); cursor: pointer;
-  transition: all 0.2s;
-}
+.refresh-btn { display: flex; align-items: center; gap: 7px; padding: 8px 16px; background: var(--card); border: 1px solid var(--border); border-radius: 50px; font-family: 'Instrument Sans', sans-serif; font-size: 0.78rem; font-weight: 500; color: var(--muted); cursor: pointer; transition: all 0.2s; }
 .refresh-btn:hover { border-color: var(--green); color: var(--green); }
 .refresh-btn svg { width: 14px; height: 14px; }
-
-.last-updated {
-  font-family: 'DM Mono', monospace;
-  font-size: 0.72rem; color: var(--muted2);
-}
+.last-updated { font-family: 'DM Mono', monospace; font-size: 0.72rem; color: var(--muted2); }
 
 /* ══════════════════════════════════════
-   LOADING / ERROR STATES
+   TAB NAV (NEW)
+══════════════════════════════════════ */
+.tab-nav {
+  display: flex; gap: 0;
+  border-bottom: 1px solid var(--border);
+  margin: 24px 0 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.tab-nav::-webkit-scrollbar { display: none; }
+
+.tab-btn {
+  display: flex; align-items: center; gap: 8px;
+  padding: 11px 22px;
+  border: none; border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  background: none;
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 0.82rem; font-weight: 500;
+  color: var(--muted); cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s;
+  letter-spacing: 0.02em;
+}
+.tab-btn:hover { color: var(--ink); }
+.tab-btn.active { color: var(--gold); border-bottom-color: var(--gold); font-weight: 600; }
+.tab-btn .tab-badge {
+  background: var(--gold-pale); color: var(--gold);
+  font-size: 0.65rem; font-weight: 700;
+  padding: 1px 7px; border-radius: 50px;
+  font-family: 'DM Mono', monospace;
+}
+.tab-btn .tab-badge.green { background: var(--green-pale); color: var(--green); }
+
+.tab-panel { display: none; padding-top: 28px; }
+.tab-panel.active { display: block; }
+
+/* ══════════════════════════════════════
+   LOADING / ERROR
 ══════════════════════════════════════ */
 .state-overlay {
   position: fixed; inset: 0; z-index: 100;
   background: var(--surface);
-  display: flex; flex-direction: column;
-  align-items: center; justify-content: center;
-  gap: 16px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
 }
 .state-overlay.hidden { display: none; }
-
-.loader-ring {
-  width: 48px; height: 48px;
-  border: 3px solid var(--border);
-  border-top-color: var(--gold);
-  border-radius: 50%;
-  animation: spin 0.8s linear infinite;
-}
+.loader-ring { width: 48px; height: 48px; border: 3px solid var(--border); border-top-color: var(--gold); border-radius: 50%; animation: spin 0.8s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
-
-.state-overlay h2 {
-  font-family: 'Syne', sans-serif;
-  font-weight: 700; font-size: 1.1rem; color: var(--ink);
-}
+.state-overlay h2 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.1rem; color: var(--ink); }
 .state-overlay p { color: var(--muted); font-size: 0.9rem; text-align: center; max-width: 320px; }
-
-.retry-btn {
-  padding: 10px 24px;
-  background: var(--gold); color: var(--white);
-  border: none; border-radius: 50px;
-  font-family: 'Instrument Sans', sans-serif;
-  font-size: 0.88rem; font-weight: 600;
-  cursor: pointer; transition: all 0.2s; display: none;
-}
+.retry-btn { padding: 10px 24px; background: var(--gold); color: var(--white); border: none; border-radius: 50px; font-family: 'Instrument Sans', sans-serif; font-size: 0.88rem; font-weight: 600; cursor: pointer; transition: all 0.2s; display: none; }
 .retry-btn:hover { background: var(--gold-lt); }
 
 /* ══════════════════════════════════════
    KPI STRIP
 ══════════════════════════════════════ */
-.kpi-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
-  margin-bottom: 24px;
-}
-
-.kpi-card {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: var(--r-lg);
-  padding: 22px 24px;
-  position: relative;
-  overflow: hidden;
-  transition: transform 0.2s, box-shadow 0.2s;
-}
+.kpi-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; margin-bottom: 24px; }
+.kpi-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 22px 24px; position: relative; overflow: hidden; transition: transform 0.2s, box-shadow 0.2s; }
 .kpi-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
-
-.kpi-card::after {
-  content: '';
-  position: absolute; top: 0; left: 0; right: 0; height: 3px;
-}
+.kpi-card::after { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; }
 .kpi-card.gold::after  { background: linear-gradient(90deg, var(--gold), var(--gold-lt)); }
 .kpi-card.green::after { background: linear-gradient(90deg, var(--green), var(--green-lt)); }
 .kpi-card.terra::after { background: linear-gradient(90deg, var(--terra), #e8722a); }
 .kpi-card.ink::after   { background: linear-gradient(90deg, var(--ink), #3a4020); }
-
-.kpi-label {
-  font-size: 0.72rem; font-weight: 600;
-  letter-spacing: 0.14em; text-transform: uppercase;
-  color: var(--muted); margin-bottom: 10px;
-}
-.kpi-value {
-  font-family: 'Syne', sans-serif;
-  font-weight: 800; font-size: 2rem;
-  color: var(--ink); line-height: 1;
-  letter-spacing: -0.03em;
-}
-.kpi-value.mono {
-  font-family: 'DM Mono', monospace;
-  font-weight: 500; font-size: 1.7rem;
-}
-.kpi-sub {
-  margin-top: 8px; font-size: 0.78rem; color: var(--muted);
-  display: flex; align-items: center; gap: 6px;
-}
-.kpi-sub .badge {
-  font-size: 0.7rem; font-weight: 600;
-  padding: 2px 7px; border-radius: 50px;
-}
+.kpi-label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+.kpi-value { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 2rem; color: var(--ink); line-height: 1; letter-spacing: -0.03em; }
+.kpi-value.mono { font-family: 'DM Mono', monospace; font-weight: 500; font-size: 1.7rem; }
+.kpi-sub { margin-top: 8px; font-size: 0.78rem; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+.kpi-sub .badge { font-size: 0.7rem; font-weight: 600; padding: 2px 7px; border-radius: 50px; }
 .badge.up   { background: var(--green-pale); color: var(--green); }
 .badge.down { background: var(--terra-pale); color: var(--terra); }
 .badge.flat { background: var(--gold-pale);  color: var(--gold); }
-
-.kpi-icon {
-  position: absolute; top: 20px; right: 20px;
-  width: 36px; height: 36px; border-radius: var(--r-sm);
-  display: flex; align-items: center; justify-content: center;
-  font-size: 1.1rem;
-}
+.kpi-icon { position: absolute; top: 20px; right: 20px; width: 36px; height: 36px; border-radius: var(--r-sm); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; }
 .kpi-card.gold  .kpi-icon { background: var(--gold-pale); }
 .kpi-card.green .kpi-icon { background: var(--green-pale); }
 .kpi-card.terra .kpi-icon { background: var(--terra-pale); }
 .kpi-card.ink   .kpi-icon { background: #f0ede6; }
 
 /* ══════════════════════════════════════
+   CASH FLOW ROW (NEW)
+══════════════════════════════════════ */
+.cf-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; margin-bottom: 24px; }
+.cf-card {
+  background: var(--card); border: 1px solid var(--border); border-radius: var(--r-lg);
+  padding: 20px 22px; position: relative; overflow: hidden;
+}
+.cf-card-label { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
+.cf-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.cf-value { font-family: 'DM Mono', monospace; font-size: 1.55rem; font-weight: 500; color: var(--ink); letter-spacing: -0.02em; margin-bottom: 6px; }
+.cf-sub { font-size: 0.76rem; color: var(--muted2); }
+.cf-bar-track { margin-top: 14px; height: 4px; background: var(--surface); border-radius: 50px; overflow: hidden; }
+.cf-bar-fill { height: 100%; border-radius: 50px; transition: width 1s cubic-bezier(.4,0,.2,1); }
+
+/* ══════════════════════════════════════
    CHARTS ROW
 ══════════════════════════════════════ */
-.charts-row {
-  display: grid;
-  grid-template-columns: 2fr 1fr;
-  gap: 16px;
-  margin-bottom: 24px;
-}
-
-.chart-card {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: var(--r-lg);
-  padding: 24px;
-}
-
-.chart-header {
-  display: flex; align-items: flex-start;
-  justify-content: space-between;
-  margin-bottom: 20px;
-}
-.chart-title {
-  font-family: 'Syne', sans-serif;
-  font-weight: 700; font-size: 0.95rem;
-  color: var(--ink);
-}
-.chart-sub {
-  font-size: 0.75rem; color: var(--muted);
-  margin-top: 3px;
-}
-.chart-legend {
-  display: flex; gap: 14px; flex-wrap: wrap;
-}
-.legend-item {
-  display: flex; align-items: center; gap: 6px;
-  font-size: 0.75rem; color: var(--muted);
-}
-.legend-dot {
-  width: 8px; height: 8px; border-radius: 2px;
-}
-
+.charts-row { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; margin-bottom: 24px; }
+.chart-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 24px; }
+.chart-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 20px; }
+.chart-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.95rem; color: var(--ink); }
+.chart-sub { font-size: 0.75rem; color: var(--muted); margin-top: 3px; }
+.chart-legend { display: flex; gap: 14px; flex-wrap: wrap; }
+.legend-item { display: flex; align-items: center; gap: 6px; font-size: 0.75rem; color: var(--muted); }
+.legend-dot { width: 8px; height: 8px; border-radius: 2px; }
 .chart-wrap { position: relative; height: 240px; }
 .chart-wrap.donut { height: 220px; }
 
-/* ══════════════════════════════════════
-   SECOND ROW
-══════════════════════════════════════ */
-.mid-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  gap: 16px;
-  margin-bottom: 24px;
-}
-
-/* ══════════════════════════════════════
-   PRODUCT BARS
-══════════════════════════════════════ */
-.product-bar-item {
-  margin-bottom: 14px;
-}
-.product-bar-header {
-  display: flex; justify-content: space-between;
-  margin-bottom: 6px;
-}
+/* ── MID ROW ── */
+.mid-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-bottom: 24px; }
+.product-bar-item { margin-bottom: 14px; }
+.product-bar-header { display: flex; justify-content: space-between; margin-bottom: 6px; }
 .product-bar-name { font-size: 0.85rem; font-weight: 500; color: var(--ink); }
 .product-bar-val  { font-family: 'DM Mono', monospace; font-size: 0.8rem; color: var(--muted); }
-.product-bar-track {
-  height: 8px; background: var(--surface);
-  border-radius: 50px; overflow: hidden;
-}
-.product-bar-fill {
-  height: 100%; border-radius: 50px;
-  transition: width 1s cubic-bezier(0.4,0,0.2,1);
-  width: 0;
-}
-
-/* ══════════════════════════════════════
-   STATE TABLE
-══════════════════════════════════════ */
-.state-row {
-  display: flex; align-items: center; gap: 12px;
-  padding: 10px 0;
-  border-bottom: 1px solid var(--border);
-}
+.product-bar-track { height: 8px; background: var(--surface); border-radius: 50px; overflow: hidden; }
+.product-bar-fill { height: 100%; border-radius: 50px; transition: width 1s cubic-bezier(0.4,0,0.2,1); width: 0; }
+.state-row { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); }
 .state-row:last-child { border-bottom: none; }
-.state-flag {
-  width: 28px; height: 28px; border-radius: var(--r-sm);
-  background: var(--gold-pale);
-  display: flex; align-items: center; justify-content: center;
-  font-size: 0.75rem; font-weight: 700; color: var(--gold);
-  flex-shrink: 0;
-}
+.state-flag { width: 28px; height: 28px; border-radius: var(--r-sm); background: var(--gold-pale); display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 700; color: var(--gold); flex-shrink: 0; }
 .state-name { font-size: 0.88rem; font-weight: 500; flex: 1; }
 .state-orders { font-family: 'DM Mono', monospace; font-size: 0.8rem; color: var(--muted); }
 .state-rev { font-family: 'DM Mono', monospace; font-size: 0.85rem; font-weight: 500; color: var(--ink); }
@@ -362,224 +213,233 @@ body::before {
 /* ══════════════════════════════════════
    ORDERS TABLE
 ══════════════════════════════════════ */
-.table-card {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: var(--r-lg);
-  overflow: hidden;
-  margin-bottom: 24px;
-}
-
-.table-topbar {
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 20px 24px 16px;
-  border-bottom: 1px solid var(--border);
-  flex-wrap: wrap; gap: 12px;
-}
-
-.table-title {
-  font-family: 'Syne', sans-serif;
-  font-weight: 700; font-size: 0.95rem; color: var(--ink);
-}
-
-.search-box {
-  display: flex; align-items: center; gap: 8px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 50px;
-  padding: 6px 14px;
-  font-family: 'Instrument Sans', sans-serif;
-  font-size: 0.82rem; color: var(--ink);
-}
+.table-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--r-lg); overflow: hidden; margin-bottom: 24px; }
+.table-topbar { display: flex; align-items: center; justify-content: space-between; padding: 20px 24px 16px; border-bottom: 1px solid var(--border); flex-wrap: wrap; gap: 12px; }
+.table-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.95rem; color: var(--ink); }
+.search-box { display: flex; align-items: center; gap: 8px; background: var(--surface); border: 1px solid var(--border); border-radius: 50px; padding: 6px 14px; font-family: 'Instrument Sans', sans-serif; font-size: 0.82rem; color: var(--ink); }
 .search-box svg { width: 13px; height: 13px; stroke: var(--muted); flex-shrink: 0; }
-.search-box input {
-  border: none; background: none; outline: none;
-  font-family: inherit; font-size: inherit; color: inherit;
-  width: 180px;
-}
+.search-box input { border: none; background: none; outline: none; font-family: inherit; font-size: inherit; color: inherit; width: 180px; }
 .search-box input::placeholder { color: var(--muted2); }
-
-.status-filter {
-  display: flex; gap: 6px; flex-wrap: wrap;
-}
-.filter-chip {
-  padding: 4px 12px;
-  border: 1px solid var(--border);
-  border-radius: 50px;
-  font-size: 0.72rem; font-weight: 600;
-  letter-spacing: 0.06em; text-transform: uppercase;
-  color: var(--muted); background: var(--card);
-  cursor: pointer; transition: all 0.18s;
-}
-.filter-chip.active, .filter-chip:hover {
-  background: var(--ink); color: var(--white); border-color: var(--ink);
-}
-
+.status-filter { display: flex; gap: 6px; flex-wrap: wrap; }
+.filter-chip { padding: 4px 12px; border: 1px solid var(--border); border-radius: 50px; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); background: var(--card); cursor: pointer; transition: all 0.18s; }
+.filter-chip.active, .filter-chip:hover { background: var(--ink); color: var(--white); border-color: var(--ink); }
 .tbl { width: 100%; border-collapse: collapse; }
 .tbl thead tr { background: var(--surface); }
-.tbl th {
-  padding: 10px 16px;
-  text-align: left;
-  font-size: 0.68rem; font-weight: 700;
-  letter-spacing: 0.12em; text-transform: uppercase;
-  color: var(--muted);
-  border-bottom: 1px solid var(--border);
-  white-space: nowrap;
-}
-.tbl td {
-  padding: 12px 16px;
-  border-bottom: 1px solid var(--border);
-  font-size: 0.85rem; vertical-align: middle;
-}
+.tbl th { padding: 10px 16px; text-align: left; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--border); white-space: nowrap; }
+.tbl td { padding: 12px 16px; border-bottom: 1px solid var(--border); font-size: 0.85rem; vertical-align: middle; }
 .tbl tbody tr:last-child td { border-bottom: none; }
 .tbl tbody tr { transition: background 0.15s; }
 .tbl tbody tr:hover { background: var(--surface); }
-
-.order-id {
-  font-family: 'DM Mono', monospace;
-  font-size: 0.75rem; color: var(--muted);
-}
+.order-id { font-family: 'DM Mono', monospace; font-size: 0.75rem; color: var(--muted); }
 .customer-name { font-weight: 500; }
 .customer-phone { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
-.amount {
-  font-family: 'DM Mono', monospace;
-  font-weight: 500; color: var(--ink);
-}
-
-/* Status pill */
-.status-pill {
-  display: inline-flex; align-items: center; gap: 5px;
-  padding: 3px 10px; border-radius: 50px;
-  font-size: 0.7rem; font-weight: 600; letter-spacing: 0.05em;
-  text-transform: uppercase; white-space: nowrap;
-}
-.status-pill::before {
-  content: ''; width: 5px; height: 5px; border-radius: 50%;
-  background: currentColor; opacity: 0.7;
-}
-.status-pending  { background: var(--gold-pale);  color: var(--gold); }
-.status-completed{ background: var(--green-pale); color: var(--green); }
-.status-test     { background: #f0ede6; color: var(--muted); }
-.status-cancelled{ background: var(--terra-pale); color: var(--terra); }
-
-/* Payment badge */
-.pay-badge {
-  display: inline-block;
-  padding: 2px 8px; border-radius: 4px;
-  font-size: 0.7rem; font-weight: 600;
-  letter-spacing: 0.04em;
-}
+.amount { font-family: 'DM Mono', monospace; font-weight: 500; color: var(--ink); }
+.status-pill { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 50px; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; white-space: nowrap; }
+.status-pill::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: currentColor; opacity: 0.7; }
+.status-pending    { background: var(--gold-pale);  color: var(--gold); }
+.status-completed  { background: var(--green-pale); color: var(--green); }
+.status-dispatched { background: var(--blue-pale);  color: var(--blue); }
+.status-test       { background: #f0ede6; color: var(--muted); }
+.status-cancelled  { background: var(--terra-pale); color: var(--terra); }
+.pay-badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.04em; }
 .pay-paystack { background: #e8f5e9; color: #2e7d32; }
 .pay-transfer { background: var(--gold-pale); color: var(--gold); }
 .pay-cash     { background: #f0ede6; color: var(--muted); }
-.pay-pos      { background: #e8eaf6; color: #3949ab; }
-
-.items-cell {
-  font-size: 0.78rem; color: var(--muted);
-  max-width: 200px;
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-}
-
-/* Action btn */
-.row-action {
-  background: none; border: 1px solid var(--border);
-  border-radius: var(--r-sm);
-  padding: 4px 10px; font-family: 'Instrument Sans', sans-serif;
-  font-size: 0.72rem; color: var(--muted); cursor: pointer;
-  transition: all 0.18s;
-}
+.pay-pos      { background: var(--blue-pale); color: var(--blue); }
+.items-cell { font-size: 0.78rem; color: var(--muted); max-width: 200px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row-action { background: none; border: 1px solid var(--border); border-radius: var(--r-sm); padding: 4px 10px; font-family: 'Instrument Sans', sans-serif; font-size: 0.72rem; color: var(--muted); cursor: pointer; transition: all 0.18s; }
 .row-action:hover { border-color: var(--green); color: var(--green); }
-
-/* Pagination */
-.table-footer {
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 14px 24px;
-  border-top: 1px solid var(--border);
-  flex-wrap: wrap; gap: 10px;
-}
+.table-footer { display: flex; align-items: center; justify-content: space-between; padding: 14px 24px; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 10px; }
 .table-info { font-size: 0.78rem; color: var(--muted); }
 .pagination { display: flex; gap: 4px; }
-.page-btn {
-  width: 30px; height: 30px;
-  border: 1px solid var(--border);
-  border-radius: var(--r-sm);
-  background: var(--card); color: var(--muted);
-  font-size: 0.78rem; cursor: pointer;
-  display: flex; align-items: center; justify-content: center;
-  transition: all 0.18s;
-}
+.page-btn { width: 30px; height: 30px; border: 1px solid var(--border); border-radius: var(--r-sm); background: var(--card); color: var(--muted); font-size: 0.78rem; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.18s; }
 .page-btn.active { background: var(--ink); color: var(--white); border-color: var(--ink); }
 .page-btn:hover:not(.active) { border-color: var(--green); color: var(--green); }
+.empty-row td { text-align: center; padding: 40px !important; color: var(--muted); font-size: 0.9rem; }
 
 /* ══════════════════════════════════════
-   STATUS UPDATE MODAL
+   DELIVERY TAB (NEW)
+══════════════════════════════════════ */
+.delivery-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 20px; flex-wrap: wrap; gap: 12px;
+}
+.delivery-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.1rem; color: var(--ink); }
+.delivery-sub { font-size: 0.78rem; color: var(--muted); margin-top: 3px; }
+
+.slot-cards { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; margin-bottom: 28px; }
+.slot-card {
+  background: var(--card); border: 2px solid var(--border); border-radius: var(--r-lg);
+  padding: 20px 22px; cursor: pointer; transition: all 0.2s;
+}
+.slot-card:hover { border-color: var(--gold); box-shadow: var(--shadow); }
+.slot-card.active { border-color: var(--gold); background: var(--gold-pale); }
+.slot-day { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.05rem; color: var(--ink); letter-spacing: -0.01em; }
+.slot-date { font-size: 0.75rem; color: var(--muted); margin-top: 2px; font-family: 'DM Mono', monospace; }
+.slot-count {
+  margin-top: 16px; display: flex; align-items: flex-end; justify-content: space-between;
+}
+.slot-num { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 2.2rem; line-height: 1; color: var(--ink); letter-spacing: -0.03em; }
+.slot-label { font-size: 0.72rem; color: var(--muted); margin-bottom: 4px; }
+.slot-indicator {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--border2); transition: background 0.2s;
+}
+.slot-card.active .slot-indicator { background: var(--gold); }
+.slot-card.has-orders .slot-indicator { background: var(--terra); }
+.slot-card.active.has-orders .slot-indicator { background: var(--gold); }
+
+.manifest-section {
+  background: var(--card); border: 1px solid var(--border); border-radius: var(--r-lg);
+  overflow: hidden;
+}
+.manifest-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 24px; border-bottom: 1px solid var(--border);
+  flex-wrap: wrap; gap: 10px;
+}
+.manifest-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.92rem; color: var(--ink); }
+.manifest-sub { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+
+.batch-btn {
+  display: flex; align-items: center; gap: 8px;
+  padding: 8px 18px; border: none; border-radius: 50px;
+  background: var(--green); color: var(--white);
+  font-family: 'Instrument Sans', sans-serif; font-size: 0.78rem; font-weight: 600;
+  cursor: pointer; transition: all 0.2s;
+}
+.batch-btn:hover { background: var(--green-lt); }
+.batch-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.batch-btn svg { width: 14px; height: 14px; }
+
+.manifest-item {
+  display: grid;
+  grid-template-columns: 40px 1fr 180px 120px 100px 90px;
+  align-items: center; gap: 12px;
+  padding: 14px 24px; border-bottom: 1px solid var(--border);
+  transition: background 0.15s;
+}
+.manifest-item:last-child { border-bottom: none; }
+.manifest-item:hover { background: var(--surface); }
+
+.manifest-num {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: var(--surface); border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'DM Mono', monospace; font-size: 0.75rem; color: var(--muted);
+  flex-shrink: 0;
+}
+.manifest-customer { min-width: 0; }
+.manifest-name { font-weight: 500; font-size: 0.88rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.manifest-phone { font-size: 0.72rem; color: var(--muted); margin-top: 1px; }
+.manifest-address-text { font-size: 0.76rem; color: var(--muted); line-height: 1.4; }
+.manifest-items-text { font-size: 0.76rem; color: var(--muted); }
+.manifest-amount { font-family: 'DM Mono', monospace; font-size: 0.88rem; font-weight: 500; white-space: nowrap; }
+
+.manifest-empty { text-align: center; padding: 40px; color: var(--muted2); font-size: 0.88rem; }
+
+/* ══════════════════════════════════════
+   NEWSLETTER TAB (NEW)
+══════════════════════════════════════ */
+.nl-grid { display: grid; grid-template-columns: 380px 1fr; gap: 20px; align-items: start; }
+
+.nl-card {
+  background: var(--card); border: 1px solid var(--border); border-radius: var(--r-lg);
+  overflow: hidden;
+}
+.nl-card-header { padding: 18px 22px 16px; border-bottom: 1px solid var(--border); }
+.nl-card-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.92rem; color: var(--ink); }
+.nl-card-sub { font-size: 0.74rem; color: var(--muted); margin-top: 3px; }
+.nl-card-body { padding: 20px 22px; }
+
+.nl-field { margin-bottom: 14px; }
+.nl-label { display: block; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+.nl-input {
+  width: 100%;
+  background: var(--surface); border: 1px solid var(--border);
+  color: var(--ink); font-family: 'Instrument Sans', sans-serif;
+  font-size: 0.86rem; padding: 9px 12px; outline: none;
+  border-radius: var(--r-sm); transition: border-color 0.2s;
+}
+.nl-input:focus { border-color: var(--gold); }
+.nl-input::placeholder { color: var(--muted2); }
+.nl-input.textarea { resize: vertical; min-height: 140px; line-height: 1.6; }
+.nl-input.select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%237a7060' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 10px center; padding-right: 30px; cursor: pointer; }
+
+.nl-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+.nl-submit {
+  width: 100%; padding: 11px;
+  background: var(--ink); color: var(--white);
+  border: none; border-radius: var(--r-sm);
+  font-family: 'Instrument Sans', sans-serif; font-size: 0.85rem; font-weight: 600;
+  cursor: pointer; transition: all 0.2s; letter-spacing: 0.02em;
+  margin-top: 4px;
+}
+.nl-submit:hover { background: var(--gold); }
+.nl-submit:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.nl-feedback { margin-top: 10px; font-size: 0.78rem; text-align: center; min-height: 20px; }
+.nl-feedback.ok  { color: var(--green); }
+.nl-feedback.err { color: var(--terra); }
+
+/* Posts list */
+.nl-posts-wrap { overflow-x: auto; }
+.nl-posts-tbl { width: 100%; border-collapse: collapse; }
+.nl-posts-tbl th { padding: 9px 16px; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--border); background: var(--surface); text-align: left; white-space: nowrap; }
+.nl-posts-tbl td { padding: 12px 16px; border-bottom: 1px solid var(--border); font-size: 0.84rem; vertical-align: middle; }
+.nl-posts-tbl tbody tr:last-child td { border-bottom: none; }
+.nl-posts-tbl tbody tr:hover { background: var(--surface); }
+
+.nl-post-title { font-weight: 500; }
+.nl-post-issue { font-family: 'DM Mono', monospace; font-size: 0.72rem; color: var(--muted); }
+.nl-post-date  { font-size: 0.78rem; color: var(--muted); white-space: nowrap; }
+
+.nl-status { display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px; border-radius: 50px; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; }
+.nl-status::before { content: ''; width: 4px; height: 4px; border-radius: 50%; background: currentColor; }
+.nl-status.published { background: var(--green-pale); color: var(--green); }
+.nl-status.draft     { background: var(--gold-pale);  color: var(--gold); }
+
+.nl-action { background: none; border: 1px solid var(--border); border-radius: 6px; padding: 3px 9px; font-family: 'Instrument Sans', sans-serif; font-size: 0.7rem; color: var(--muted); cursor: pointer; transition: all 0.18s; }
+.nl-action:hover { border-color: var(--green); color: var(--green); }
+.nl-action.danger:hover { border-color: var(--terra); color: var(--terra); }
+
+/* Subscribers card */
+.sub-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 18px 22px; }
+.sub-stat-item { padding: 14px; background: var(--surface); border-radius: var(--r-md); }
+.sub-stat-val { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.6rem; color: var(--ink); letter-spacing: -0.02em; }
+.sub-stat-label { font-size: 0.72rem; color: var(--muted); margin-top: 3px; }
+
+/* ══════════════════════════════════════
+   STATUS MODAL
 ══════════════════════════════════════ */
 .modal-backdrop {
   position: fixed; inset: 0; z-index: 200;
-  background: rgba(13,16,8,0.5);
-  backdrop-filter: blur(4px);
+  background: rgba(13,16,8,0.5); backdrop-filter: blur(4px);
   display: flex; align-items: center; justify-content: center;
   opacity: 0; pointer-events: none; transition: opacity 0.25s;
 }
 .modal-backdrop.open { opacity: 1; pointer-events: all; }
 .modal {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: var(--r-xl);
-  padding: 32px;
-  width: min(480px, calc(100vw - 48px));
-  box-shadow: var(--shadow-md);
-  transform: translateY(12px);
-  transition: transform 0.25s;
+  background: var(--card); border: 1px solid var(--border); border-radius: var(--r-xl);
+  padding: 32px; width: min(480px, calc(100vw - 48px));
+  box-shadow: var(--shadow-md); transform: translateY(12px); transition: transform 0.25s;
 }
 .modal-backdrop.open .modal { transform: translateY(0); }
-.modal h3 {
-  font-family: 'Syne', sans-serif;
-  font-weight: 700; font-size: 1.1rem;
-  margin-bottom: 6px; color: var(--ink);
-}
+.modal h3 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.1rem; margin-bottom: 6px; color: var(--ink); }
 .modal-sub { font-size: 0.82rem; color: var(--muted); margin-bottom: 20px; }
-.modal-order-id {
-  font-family: 'DM Mono', monospace;
-  font-size: 0.8rem; color: var(--gold);
-}
+.modal-order-id { font-family: 'DM Mono', monospace; font-size: 0.8rem; color: var(--gold); }
 .status-options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
-.status-opt {
-  padding: 12px 14px;
-  border: 1.5px solid var(--border);
-  border-radius: var(--r-md);
-  cursor: pointer; transition: all 0.18s;
-  display: flex; align-items: center; gap: 10px;
-  font-size: 0.85rem; font-weight: 500;
-}
+.status-opt { padding: 12px 14px; border: 1.5px solid var(--border); border-radius: var(--r-md); cursor: pointer; transition: all 0.18s; display: flex; align-items: center; gap: 10px; font-size: 0.85rem; font-weight: 500; }
 .status-opt:hover { border-color: var(--ink); }
 .status-opt.selected { border-color: var(--green); background: var(--green-pale); }
 .status-opt-dot { width: 8px; height: 8px; border-radius: 50%; }
 .modal-actions { display: flex; gap: 10px; justify-content: flex-end; }
-.btn-cancel {
-  padding: 9px 20px; border: 1px solid var(--border); border-radius: 50px;
-  background: var(--card); font-family: 'Instrument Sans', sans-serif;
-  font-size: 0.82rem; color: var(--muted); cursor: pointer;
-  transition: all 0.18s;
-}
+.btn-cancel { padding: 9px 20px; border: 1px solid var(--border); border-radius: 50px; background: var(--card); font-family: 'Instrument Sans', sans-serif; font-size: 0.82rem; color: var(--muted); cursor: pointer; transition: all 0.18s; }
 .btn-cancel:hover { border-color: var(--muted); color: var(--ink); }
-.btn-confirm {
-  padding: 9px 20px; border: none; border-radius: 50px;
-  background: var(--green); color: var(--white);
-  font-family: 'Instrument Sans', sans-serif;
-  font-size: 0.82rem; font-weight: 600; cursor: pointer;
-  transition: all 0.18s;
-}
+.btn-confirm { padding: 9px 20px; border: none; border-radius: 50px; background: var(--green); color: var(--white); font-family: 'Instrument Sans', sans-serif; font-size: 0.82rem; font-weight: 600; cursor: pointer; transition: all 0.18s; }
 .btn-confirm:hover { background: var(--green-lt); }
 .btn-confirm:disabled { opacity: 0.5; cursor: not-allowed; }
-
-/* ══════════════════════════════════════
-   EMPTY STATE
-══════════════════════════════════════ */
-.empty-row td {
-  text-align: center; padding: 40px !important;
-  color: var(--muted); font-size: 0.9rem;
-}
 
 /* ══════════════════════════════════════
    RESPONSIVE
@@ -588,10 +448,19 @@ body::before {
   .charts-row { grid-template-columns: 1fr; }
   .mid-row    { grid-template-columns: 1fr 1fr; }
   .kpi-grid   { grid-template-columns: repeat(2,1fr); }
+  .cf-row     { grid-template-columns: 1fr 1fr; }
+  .nl-grid    { grid-template-columns: 1fr; }
+}
+@media (max-width: 860px) {
+  .slot-cards { grid-template-columns: 1fr 1fr 1fr; }
+  .manifest-item { grid-template-columns: 32px 1fr 1fr 80px; }
+  .manifest-item > *:nth-child(n+5) { display: none; }
 }
 @media (max-width: 700px) {
-  .kpi-grid { grid-template-columns: 1fr 1fr; }
-  .mid-row  { grid-template-columns: 1fr; }
+  .kpi-grid   { grid-template-columns: 1fr 1fr; }
+  .cf-row     { grid-template-columns: 1fr; }
+  .mid-row    { grid-template-columns: 1fr; }
+  .slot-cards { grid-template-columns: 1fr; }
   .status-options { grid-template-columns: 1fr; }
   .tbl th:nth-child(n+5), .tbl td:nth-child(n+5) { display: none; }
   .search-box input { width: 120px; }
@@ -621,7 +490,7 @@ body::before {
       <div class="brand-dot">🛢</div>
       <div>
         <h1>Synthova Oil</h1>
-        <span>Sales Dashboard</span>
+        <span>Admin Dashboard</span>
       </div>
     </div>
     <div class="topbar-right">
@@ -641,151 +510,306 @@ body::before {
     </div>
   </div>
 
-  <!-- KPI STRIP -->
-  <div class="kpi-grid" id="kpiGrid">
-    <div class="kpi-card gold">
-      <div class="kpi-icon">💰</div>
-      <div class="kpi-label">Total Revenue</div>
-      <div class="kpi-value mono" id="kpiRevenue">—</div>
-      <div class="kpi-sub"><span class="badge flat" id="kpiRevenueNote">—</span></div>
-    </div>
-    <div class="kpi-card green">
-      <div class="kpi-icon">📦</div>
-      <div class="kpi-label">Total Orders</div>
-      <div class="kpi-value" id="kpiOrders">—</div>
-      <div class="kpi-sub" id="kpiOrdersSub">—</div>
-    </div>
-    <div class="kpi-card terra">
-      <div class="kpi-icon">🛢</div>
-      <div class="kpi-label">Bottles Sold</div>
-      <div class="kpi-value" id="kpiBottles">—</div>
-      <div class="kpi-sub" id="kpiBottlesSub">—</div>
-    </div>
-    <div class="kpi-card ink">
-      <div class="kpi-icon">📊</div>
-      <div class="kpi-label">Avg Order Value</div>
-      <div class="kpi-value mono" id="kpiAov">—</div>
-      <div class="kpi-sub" id="kpiAovSub">—</div>
-    </div>
-  </div>
+  <!-- TAB NAV -->
+  <nav class="tab-nav">
+    <button class="tab-btn active" data-tab="overview">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      Overview
+    </button>
+    <button class="tab-btn" data-tab="orders">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      Orders <span class="tab-badge" id="tabBadgeOrders">—</span>
+    </button>
+    <button class="tab-btn" data-tab="deliveries">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+      Deliveries <span class="tab-badge green" id="tabBadgeDeliveries">—</span>
+    </button>
+    <button class="tab-btn" data-tab="newsletter">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      Newsletter
+    </button>
+  </nav>
 
-  <!-- CHARTS ROW -->
-  <div class="charts-row">
+  <!-- ═══ TAB: OVERVIEW ═══════════════════════════════════ -->
+  <div class="tab-panel active" id="tab-overview">
 
-    <!-- Revenue over time -->
-    <div class="chart-card">
-      <div class="chart-header">
-        <div>
-          <div class="chart-title">Revenue Over Time</div>
-          <div class="chart-sub">Daily order totals</div>
+    <!-- KPI STRIP -->
+    <div class="kpi-grid">
+      <div class="kpi-card gold">
+        <div class="kpi-icon">💰</div>
+        <div class="kpi-label">Total Revenue</div>
+        <div class="kpi-value mono" id="kpiRevenue">—</div>
+        <div class="kpi-sub"><span class="badge flat" id="kpiRevenueNote">—</span></div>
+      </div>
+      <div class="kpi-card green">
+        <div class="kpi-icon">📦</div>
+        <div class="kpi-label">Total Orders</div>
+        <div class="kpi-value" id="kpiOrders">—</div>
+        <div class="kpi-sub" id="kpiOrdersSub">—</div>
+      </div>
+      <div class="kpi-card terra">
+        <div class="kpi-icon">🛢</div>
+        <div class="kpi-label">Bottles Sold</div>
+        <div class="kpi-value" id="kpiBottles">—</div>
+        <div class="kpi-sub" id="kpiBottlesSub">—</div>
+      </div>
+      <div class="kpi-card ink">
+        <div class="kpi-icon">📊</div>
+        <div class="kpi-label">Avg Order Value</div>
+        <div class="kpi-value mono" id="kpiAov">—</div>
+        <div class="kpi-sub" id="kpiAovSub">—</div>
+      </div>
+    </div>
+
+    <!-- CASH FLOW ROW -->
+    <div class="cf-row">
+      <div class="cf-card">
+        <div class="cf-card-label">
+          <span class="cf-dot" style="background:var(--green)"></span>
+          Cash Collected
         </div>
-        <div class="chart-legend">
-          <div class="legend-item">
-            <div class="legend-dot" style="background:var(--gold)"></div> Revenue
+        <div class="cf-value" id="cfCollected">—</div>
+        <div class="cf-sub" id="cfCollectedSub">from completed orders</div>
+        <div class="cf-bar-track">
+          <div class="cf-bar-fill" id="cfCollectedBar" style="width:0%;background:var(--green)"></div>
+        </div>
+      </div>
+      <div class="cf-card">
+        <div class="cf-card-label">
+          <span class="cf-dot" style="background:var(--gold)"></span>
+          Outstanding (Pending)
+        </div>
+        <div class="cf-value" id="cfPending">—</div>
+        <div class="cf-sub" id="cfPendingSub">awaiting collection</div>
+        <div class="cf-bar-track">
+          <div class="cf-bar-fill" id="cfPendingBar" style="width:0%;background:var(--gold)"></div>
+        </div>
+      </div>
+      <div class="cf-card">
+        <div class="cf-card-label">
+          <span class="cf-dot" style="background:var(--blue)"></span>
+          Delivery Fee Revenue
+        </div>
+        <div class="cf-value" id="cfDelivery">—</div>
+        <div class="cf-sub" id="cfDeliverySub">% of total revenue</div>
+        <div class="cf-bar-track">
+          <div class="cf-bar-fill" id="cfDeliveryBar" style="width:0%;background:var(--blue)"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHARTS ROW -->
+    <div class="charts-row">
+      <div class="chart-card">
+        <div class="chart-header">
+          <div>
+            <div class="chart-title">Revenue Over Time</div>
+            <div class="chart-sub">Daily order totals</div>
           </div>
-          <div class="legend-item">
-            <div class="legend-dot" style="background:var(--green)"></div> Orders
+          <div class="chart-legend">
+            <div class="legend-item"><div class="legend-dot" style="background:var(--gold)"></div> Revenue</div>
+            <div class="legend-item"><div class="legend-dot" style="background:var(--green)"></div> Orders</div>
+          </div>
+        </div>
+        <div class="chart-wrap"><canvas id="revenueChart"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-header">
+          <div>
+            <div class="chart-title">Payment Methods</div>
+            <div class="chart-sub">By order count</div>
+          </div>
+        </div>
+        <div class="chart-wrap donut"><canvas id="paymentChart"></canvas></div>
+      </div>
+    </div>
+
+    <!-- MID ROW -->
+    <div class="mid-row">
+      <div class="chart-card">
+        <div class="chart-header">
+          <div><div class="chart-title">Product Performance</div><div class="chart-sub">Units sold & revenue</div></div>
+        </div>
+        <div id="productBars" style="margin-top:8px"></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-header">
+          <div><div class="chart-title">Orders by State</div><div class="chart-sub">Geographic distribution</div></div>
+        </div>
+        <div id="stateList" style="margin-top:4px"></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-header">
+          <div><div class="chart-title">Order Volume by Hour</div><div class="chart-sub">When customers order</div></div>
+        </div>
+        <div class="chart-wrap" style="height:180px;margin-top:8px"><canvas id="hourChart"></canvas></div>
+      </div>
+    </div>
+
+  </div><!-- /tab-overview -->
+
+  <!-- ═══ TAB: ORDERS ══════════════════════════════════════ -->
+  <div class="tab-panel" id="tab-orders">
+    <div class="table-card">
+      <div class="table-topbar">
+        <div class="table-title">All Orders</div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="searchInput" placeholder="Search name, phone, order ID…">
+          </div>
+          <div class="status-filter">
+            <button class="filter-chip active" data-status="all">All</button>
+            <button class="filter-chip" data-status="Pending">Pending</button>
+            <button class="filter-chip" data-status="Dispatched">Dispatched</button>
+            <button class="filter-chip" data-status="Completed">Completed</button>
           </div>
         </div>
       </div>
-      <div class="chart-wrap">
-        <canvas id="revenueChart"></canvas>
+      <div style="overflow-x:auto">
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th>Order ID</th><th>Customer</th><th>Items</th><th>Total</th>
+              <th>Payment</th><th>State</th><th>Date</th><th>Status</th><th></th>
+            </tr>
+          </thead>
+          <tbody id="ordersTableBody"></tbody>
+        </table>
       </div>
-    </div>
-
-    <!-- Payment methods -->
-    <div class="chart-card">
-      <div class="chart-header">
-        <div>
-          <div class="chart-title">Payment Methods</div>
-          <div class="chart-sub">By order count</div>
-        </div>
-      </div>
-      <div class="chart-wrap donut">
-        <canvas id="paymentChart"></canvas>
+      <div class="table-footer">
+        <span class="table-info" id="tableInfo">— orders</span>
+        <div class="pagination" id="pagination"></div>
       </div>
     </div>
   </div>
 
-  <!-- MID ROW -->
-  <div class="mid-row">
+  <!-- ═══ TAB: DELIVERIES ══════════════════════════════════ -->
+  <div class="tab-panel" id="tab-deliveries">
 
-    <!-- Product performance -->
-    <div class="chart-card">
-      <div class="chart-header">
-        <div>
-          <div class="chart-title">Product Performance</div>
-          <div class="chart-sub">Units sold & revenue</div>
-        </div>
+    <div class="delivery-header">
+      <div>
+        <div class="delivery-title">Delivery Queue</div>
+        <div class="delivery-sub">Mon · Wed · Sat — Ugbowo, Benin City</div>
       </div>
-      <div id="productBars" style="margin-top:8px"></div>
     </div>
 
-    <!-- State breakdown -->
-    <div class="chart-card">
-      <div class="chart-header">
-        <div>
-          <div class="chart-title">Orders by State</div>
-          <div class="chart-sub">Geographic distribution</div>
-        </div>
-      </div>
-      <div id="stateList" style="margin-top:4px"></div>
-    </div>
+    <!-- Next 3 delivery slot cards -->
+    <div class="slot-cards" id="slotCards"></div>
 
-    <!-- Hourly heatmap -->
-    <div class="chart-card">
-      <div class="chart-header">
+    <!-- Manifest for selected slot -->
+    <div class="manifest-section" id="manifestSection">
+      <div class="manifest-header">
         <div>
-          <div class="chart-title">Order Volume by Hour</div>
-          <div class="chart-sub">When customers order</div>
+          <div class="manifest-title" id="manifestTitle">Select a delivery slot above</div>
+          <div class="manifest-sub" id="manifestSub"></div>
         </div>
+        <button class="batch-btn" id="batchDispatchBtn" onclick="batchDispatch()" style="display:none">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          Mark All Dispatched
+        </button>
       </div>
-      <div class="chart-wrap" style="height:180px;margin-top:8px">
-        <canvas id="hourChart"></canvas>
+      <div id="manifestBody">
+        <div class="manifest-empty">↑ Select a delivery slot to see the manifest</div>
       </div>
     </div>
 
   </div>
 
-  <!-- ORDERS TABLE -->
-  <div class="table-card">
-    <div class="table-topbar">
-      <div class="table-title">All Orders</div>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
-        <div class="search-box">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <input type="text" id="searchInput" placeholder="Search name, phone, order ID…">
+  <!-- ═══ TAB: NEWSLETTER ══════════════════════════════════ -->
+  <div class="tab-panel" id="tab-newsletter">
+
+    <div class="nl-grid">
+
+      <!-- Left: Publisher form + subscriber stats -->
+      <div style="display:flex;flex-direction:column;gap:16px">
+
+        <!-- Publish form -->
+        <div class="nl-card">
+          <div class="nl-card-header">
+            <div class="nl-card-title">Publish a Post</div>
+            <div class="nl-card-sub">Pushes live to The Drop newsletter channel</div>
+          </div>
+          <div class="nl-card-body">
+            <div class="nl-row">
+              <div class="nl-field">
+                <label class="nl-label">Issue</label>
+                <input class="nl-input" type="text" id="nlIssue" placeholder="Issue 03">
+              </div>
+              <div class="nl-field">
+                <label class="nl-label">Date</label>
+                <input class="nl-input" type="date" id="nlDate">
+              </div>
+            </div>
+            <div class="nl-field">
+              <label class="nl-label">Title</label>
+              <input class="nl-input" type="text" id="nlTitle" placeholder="Post headline…" maxlength="120">
+            </div>
+            <div class="nl-field">
+              <label class="nl-label">Image URL <span style="font-weight:400;text-transform:none;letter-spacing:0">(Cloudinary)</span></label>
+              <input class="nl-input" type="url" id="nlImage" placeholder="https://res.cloudinary.com/…">
+            </div>
+            <div class="nl-field">
+              <label class="nl-label">Content</label>
+              <textarea class="nl-input textarea" id="nlContent" placeholder="Write your post content here. Use blank lines to separate paragraphs." maxlength="4000"></textarea>
+            </div>
+            <div class="nl-field">
+              <label class="nl-label">Status</label>
+              <select class="nl-input select" id="nlStatus">
+                <option value="published">Published (live immediately)</option>
+                <option value="draft">Draft (save for later)</option>
+              </select>
+            </div>
+            <button class="nl-submit" id="nlSubmitBtn" onclick="publishPost()">Publish Post →</button>
+            <div class="nl-feedback" id="nlFeedback"></div>
+          </div>
         </div>
-        <div class="status-filter">
-          <button class="filter-chip active" data-status="all">All</button>
-          <button class="filter-chip" data-status="Pending">Pending</button>
-          <button class="filter-chip" data-status="Completed">Completed</button>
+
+        <!-- Subscriber stats -->
+        <div class="nl-card" id="subscriberCard">
+          <div class="nl-card-header">
+            <div class="nl-card-title">Subscribers</div>
+            <div class="nl-card-sub" id="subCardSub">Loading from newsletter backend…</div>
+          </div>
+          <div class="sub-stats">
+            <div class="sub-stat-item">
+              <div class="sub-stat-val" id="subTotal">—</div>
+              <div class="sub-stat-label">Total subscribers</div>
+            </div>
+            <div class="sub-stat-item">
+              <div class="sub-stat-val" id="subActive">—</div>
+              <div class="sub-stat-label">Active (newsletter on)</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Right: Published posts table -->
+      <div class="nl-card">
+        <div class="nl-card-header" style="display:flex;justify-content:space-between;align-items:flex-start">
+          <div>
+            <div class="nl-card-title">All Posts</div>
+            <div class="nl-card-sub" id="nlPostsCountLabel">Loading…</div>
+          </div>
+          <button class="nl-action" onclick="loadNlPosts()" style="margin-top:2px">↻ Refresh</button>
+        </div>
+        <div class="nl-posts-wrap">
+          <table class="nl-posts-tbl">
+            <thead>
+              <tr>
+                <th>Issue</th><th>Title</th><th>Date</th><th>Likes</th><th>Comments</th><th>Status</th><th></th>
+              </tr>
+            </thead>
+            <tbody id="nlPostsTableBody">
+              <tr><td colspan="7" style="text-align:center;padding:32px;color:var(--muted2);font-size:0.84rem">
+                Connect NEWSLETTER_SCRIPT_URL to see posts
+              </td></tr>
+            </tbody>
+          </table>
         </div>
       </div>
-    </div>
 
-    <div style="overflow-x:auto">
-      <table class="tbl">
-        <thead>
-          <tr>
-            <th>Order ID</th>
-            <th>Customer</th>
-            <th>Items</th>
-            <th>Total</th>
-            <th>Payment</th>
-            <th>State</th>
-            <th>Date</th>
-            <th>Status</th>
-            <th></th>
-          </tr>
-        </thead>
-        <tbody id="ordersTableBody"></tbody>
-      </table>
-    </div>
-
-    <div class="table-footer">
-      <span class="table-info" id="tableInfo">— orders</span>
-      <div class="pagination" id="pagination"></div>
     </div>
   </div>
 
@@ -803,14 +827,14 @@ body::before {
       <div class="status-opt" data-val="Pending">
         <div class="status-opt-dot" style="background:var(--gold)"></div> Pending
       </div>
+      <div class="status-opt" data-val="Dispatched">
+        <div class="status-opt-dot" style="background:var(--blue)"></div> Dispatched
+      </div>
       <div class="status-opt" data-val="Completed">
         <div class="status-opt-dot" style="background:var(--green)"></div> Completed
       </div>
       <div class="status-opt" data-val="Cancelled">
         <div class="status-opt-dot" style="background:var(--terra)"></div> Cancelled
-      </div>
-      <div class="status-opt" data-val="Dispatched">
-        <div class="status-opt-dot" style="background:#3949ab"></div> Dispatched
       </div>
     </div>
     <div class="modal-actions">
@@ -822,11 +846,14 @@ body::before {
 
 <script>
 /* ════════════════════════════════════════
-   CONFIG — paste your deployed GAS URL
+   CONFIG
 ════════════════════════════════════════ */
+// Main orders/dashboard Apps Script URL
 const GAS_URL = 'https://script.google.com/macros/s/YOUR_DEPLOYED_GAS_URL/exec';
 
-// How many rows per page in the orders table
+// Newsletter Apps Script URL (from newsletter-Code.gs deployment)
+const NEWSLETTER_SCRIPT_URL = '';
+
 const PAGE_SIZE = 10;
 
 /* ════════════════════════════════════════
@@ -839,7 +866,9 @@ let activePeriod = 'all';
 let activeStatus = 'all';
 let searchQuery  = '';
 let modalTarget  = null;
-let selectedStatus = null;
+let selectedStatus  = null;
+let selectedSlotIdx = 0;
+let deliverySlots   = [];
 let charts = {};
 
 /* ════════════════════════════════════════
@@ -847,6 +876,23 @@ let charts = {};
 ════════════════════════════════════════ */
 document.addEventListener('DOMContentLoaded', () => {
   loadData();
+
+  // Set today as default publish date
+  document.getElementById('nlDate').value = new Date().toISOString().slice(0,10);
+
+  // Tab switching
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      const panel = document.getElementById('tab-' + btn.dataset.tab);
+      if (panel) panel.classList.add('active');
+
+      if (btn.dataset.tab === 'newsletter') loadNlPosts();
+      if (btn.dataset.tab === 'deliveries') renderDeliveriesTab();
+    });
+  });
 
   // Period buttons
   document.querySelectorAll('.period-btn').forEach(btn => {
@@ -884,10 +930,15 @@ document.addEventListener('DOMContentLoaded', () => {
       selectedStatus = opt.dataset.val;
     });
   });
+
+  // Modal backdrop close
+  document.getElementById('modalBackdrop').addEventListener('click', e => {
+    if (e.target === document.getElementById('modalBackdrop')) closeModal();
+  });
 });
 
 /* ════════════════════════════════════════
-   DATA LOADING — GAS endpoint
+   DATA LOADING
 ════════════════════════════════════════ */
 async function loadData() {
   showLoading(true);
@@ -897,7 +948,6 @@ async function loadData() {
     allOrders  = parseOrders(json.orders || json.data || []);
     onDataLoaded();
   } catch (err) {
-    // For demo / when GAS is not yet set up, use the real data from the sheet
     allOrders = getDemoData();
     onDataLoaded();
   }
@@ -908,10 +958,11 @@ function onDataLoaded() {
   document.getElementById('lastUpdated').textContent =
     'Updated ' + new Date().toLocaleTimeString('en-NG', { hour:'2-digit', minute:'2-digit' });
   applyFilters();
+  updateTabBadges();
 }
 
 /* ════════════════════════════════════════
-   PARSE — normalize raw sheet rows
+   PARSE
 ════════════════════════════════════════ */
 function parseOrders(rows) {
   return rows.map(r => ({
@@ -939,7 +990,6 @@ function parseMoney(val) {
   return parseFloat(String(val).replace(/[^0-9.]/g,'')) || 0;
 }
 
-/* Real data from the sheet (fallback when GAS URL not yet set) */
 function getDemoData() {
   const raw = [
     ['SYN-MP1QU30W-FHJR','2026-05-11T21:58:26.807Z','isesele ebosetale','2348158860731','iseseleebos221@gmail.com','2 Imariagbe cresent, off Igbinedion street, Isihor','Benin','Edo','Synthova Palm Oil - 75cl (x1); Synthova Palm Oil - 150cl (x2)','₦7,600','₦1,100','₦8,700','POS on Delivery','','Pending'],
@@ -947,327 +997,223 @@ function getDemoData() {
     ['SYN-MP23X63L-SL5V','2026-05-12T04:04:47.258Z','Chioma Adeyemi','—','iseseleebos221@gmail.com','45 Royal Road','Benin City','Edo','Synthova Palm Oil - 150cl x2; Synthova Palm Oil - 75cl x1','₦7,600','₦500','₦8,100','Bank Transfer','','Test — please ignore'],
     ['SYN-MP2403C7-E20G','2026-05-12T04:07:03.654Z','Chioma Adeyemi','—','iseseleebos221@gmail.com','45 Royal Road','Benin City','Edo','Synthova Palm Oil - 150cl x2; Synthova Palm Oil - 75cl x1','₦7,600','₦500','₦8,100','Paystack (Online)','TMP2403C7','Test — please ignore'],
     ['SYN-MP250K3R-RV3E','2026-05-12T04:35:22.964Z','Ebosetale','—','iseseleebosetale@gmail.com','1 rahama street','benin city','Edo','Synthova Palm Oil - 75cl (x2); Synthova Palm Oil - 150cl (x1)','₦6,200','₦900','₦7,100','Bank Transfer','','Pending'],
-    ['SYN-MP25OUIT-LSB0','2026-05-12T04:54:15.780Z','isesele ebosetale','2348158860731','alixbc247@gmail.com','2 Imariagbe cresent, off Igbinedion street, Isihor','Benin','Edo','Synthova Palm Oil - 75cl (x8); Synthova Palm Oil - 150cl (x5)','₦27,800','₦2,900','₦30,700','Cash on Delivery','','Pending'],
+    ['SYN-MP25OUIT-LSB0','2026-05-12T04:54:15.780Z','isesele ebosetale','2348158860731','alixbc247@gmail.com','2 Imariagbe cresent, off Igbinedion street, Isihor','Benin','Edo','Synthova Palm Oil - 75cl (x8); Synthova Palm Oil - 150cl (x5)','₦27,800','₦2,900','₦30,700','Cash on Delivery','','Completed'],
     ['SYN-MP25Z42S-HGK9','2026-05-12T05:02:15.264Z','test','—','aliixbc247@gmail.com','1 rahama street','benin cty','Edo','Synthova Palm Oil - 75cl (x1); Synthova Palm Oil - 150cl (x1)','₦4,600','₦700','₦5,300','Bank Transfer','','Pending'],
-    ['SYN-MP26GOZ4-3Q76','2026-05-12T05:15:54.418Z','isesele ebosetale','2348158860731','alixbc247@gmail.com','2 Imariagbe cresent, off Igbinedion street, Isihor','Benin','Edo','Synthova Palm Oil - 75cl (x8); Synthova Palm Oil - 150cl (x5)','₦27,800','₦2,900','₦30,700','Bank Transfer','','Pending'],
+    ['SYN-MP26GOZ4-3Q76','2026-05-12T05:15:54.418Z','isesele ebosetale','2348158860731','alixbc247@gmail.com','2 Imariagbe cresent, off Igbinedion street, Isihor','Benin','Edo','Synthova Palm Oil - 75cl (x8); Synthova Palm Oil - 150cl (x5)','₦27,800','₦2,900','₦30,700','Bank Transfer','','Dispatched'],
     ['SYN-MP26QQ7E-TNNM','2026-05-12T05:23:43.678Z','Ebosetale isesele','23408158860731','iseseleosasuyi@gmail.com','1 rahama street','Benin city','Edo','Synthova Palm Oil - 150cl (x2)','₦6,000','₦700','₦6,700','Cash on Delivery','','Pending'],
   ];
   return raw.map(r => ({
-    id: r[0], timestamp: r[1], name: r[2], phone: r[3], email: r[4],
-    address: r[5], city: r[6], state: r[7], items: r[8],
-    subtotal: parseMoney(r[9]), delivery: parseMoney(r[10]), total: parseMoney(r[11]),
-    payment: r[12], notes: r[13], status: r[14],
-    date: new Date(r[1])
+    id:r[0],timestamp:r[1],name:r[2],phone:r[3],email:r[4],
+    address:r[5],city:r[6],state:r[7],items:r[8],
+    subtotal:parseMoney(r[9]),delivery:parseMoney(r[10]),total:parseMoney(r[11]),
+    payment:r[12],notes:r[13],status:r[14],
+    date:new Date(r[1])
   }));
 }
 
 /* ════════════════════════════════════════
-   FILTER & PERIOD
+   FILTERS
 ════════════════════════════════════════ */
 function applyFilters() {
-  const now   = new Date();
-  const start = new Date();
-
+  const now = new Date(), start = new Date();
   if (activePeriod === 'month') start.setDate(1), start.setHours(0,0,0,0);
-  if (activePeriod === 'week')  start.setDate(now.getDate() - 6), start.setHours(0,0,0,0);
+  if (activePeriod === 'week')  start.setDate(now.getDate()-6), start.setHours(0,0,0,0);
 
   filtered = allOrders.filter(o => {
     if (activePeriod !== 'all' && o.date < start) return false;
     if (activeStatus !== 'all' && o.status !== activeStatus) return false;
     if (searchQuery) {
-      const hay = [o.id, o.name, o.phone, o.email, o.items].join(' ').toLowerCase();
+      const hay = [o.id,o.name,o.phone,o.email,o.items].join(' ').toLowerCase();
       if (!hay.includes(searchQuery)) return false;
     }
     return true;
   });
 
   renderKPIs();
+  renderCashFlow();
   renderCharts();
   renderTable();
+  updateTabBadges();
+}
+
+function updateTabBadges() {
+  const real = allOrders.filter(o => !isTest(o));
+  const pending = real.filter(o => o.status === 'Pending').length;
+  const total   = real.length;
+  set('tabBadgeOrders', total);
+  set('tabBadgeDeliveries', pending);
 }
 
 /* ════════════════════════════════════════
    KPIs
 ════════════════════════════════════════ */
 function renderKPIs() {
-  // Exclude test orders from revenue
   const real = filtered.filter(o => !isTest(o));
-
-  const revenue  = real.reduce((s,o) => s + o.total, 0);
-  const bottles  = countBottles(real);
-  const aov      = real.length ? revenue / real.length : 0;
+  const revenue = real.reduce((s,o) => s+o.total,0);
+  const bottles = countBottles(real);
+  const aov     = real.length ? revenue / real.length : 0;
 
   set('kpiRevenue', '₦' + revenue.toLocaleString('en-NG'));
   set('kpiOrders',  real.length);
   set('kpiBottles', bottles.total);
-  set('kpiAov',     real.length ? '₦' + Math.round(aov).toLocaleString('en-NG') : '—');
-
-  set('kpiRevenueNote', activePeriod === 'all' ? 'All time' : activePeriod === 'month' ? 'This month' : 'This week');
-  set('kpiOrdersSub', `${bottles.b75}× 75cl · ${bottles.b150}× 150cl · ${bottles.b4L}× 4L`);
-  set('kpiBottlesSub', `₦${revenue ? Math.round(revenue/bottles.total).toLocaleString('en-NG') : 0} avg/bottle`);
+  set('kpiAov',     real.length ? '₦'+Math.round(aov).toLocaleString('en-NG') : '—');
+  set('kpiRevenueNote', activePeriod==='all'?'All time':activePeriod==='month'?'This month':'This week');
+  set('kpiOrdersSub', `${bottles.b75}× 75cl · ${bottles.b150}× 150cl`);
+  set('kpiBottlesSub', `₦${bottles.total?Math.round(revenue/bottles.total).toLocaleString('en-NG'):0} avg/bottle`);
   set('kpiAovSub', `${real.length} orders included`);
 }
 
 function countBottles(orders) {
-  let b75 = 0, b150 = 0, b4L = 0;
-  orders.forEach(o => {
-    const m75  = o.items.match(/75cl.*?x(\d+)|(\d+).*?75cl/i);
-    const m150 = o.items.match(/150cl.*?x(\d+)|(\d+).*?150cl/i);
-    const m4L  = o.items.match(/4.*?litre.*?x(\d+)|(\d+).*?4.*?litre/i);
-    b75  += m75  ? parseInt(m75[1]  || m75[2])  || 0 : 0;
-    b150 += m150 ? parseInt(m150[1] || m150[2]) || 0 : 0;
-    b4L  += m4L  ? parseInt(m4L[1]  || m4L[2])  || 0 : 0;
+  let b75=0,b150=0,b4L=0;
+  orders.forEach(o=>{
+    const m75  = o.items.match(/75cl.*?[x×](\d+)|(\d+).*?75cl/i);
+    const m150 = o.items.match(/150cl.*?[x×](\d+)|(\d+).*?150cl/i);
+    const m4L  = o.items.match(/4.*?litre.*?[x×](\d+)|(\d+).*?4.*?litre/i);
+    b75  += m75  ? parseInt(m75[1]||m75[2])||0 : 0;
+    b150 += m150 ? parseInt(m150[1]||m150[2])||0 : 0;
+    b4L  += m4L  ? parseInt(m4L[1]||m4L[2])||0 : 0;
   });
-  return { b75, b150, b4L, total: b75 + b150 + b4L };
+  return {b75,b150,b4L,total:b75+b150+b4L};
 }
 
 function isTest(o) {
-  return (o.notes || '').toLowerCase().includes('test') ||
-         (o.status || '').toLowerCase().includes('test') ||
-         (o.name   || '').toLowerCase() === 'test';
+  return (o.notes||'').toLowerCase().includes('test') ||
+         (o.status||'').toLowerCase().includes('test') ||
+         (o.name||'').toLowerCase()==='test';
 }
 
 /* ════════════════════════════════════════
-   CHARTS
+   CASH FLOW (NEW)
+════════════════════════════════════════ */
+function renderCashFlow() {
+  const real       = filtered.filter(o => !isTest(o));
+  const collected  = real.filter(o=>o.status==='Completed').reduce((s,o)=>s+o.total,0);
+  const outstanding= real.filter(o=>o.status==='Pending'||o.status==='Dispatched').reduce((s,o)=>s+o.total,0);
+  const delivFees  = real.reduce((s,o)=>s+o.delivery,0);
+  const pipeline   = collected + outstanding;
+
+  set('cfCollected', '₦'+collected.toLocaleString('en-NG'));
+  set('cfPending',   '₦'+outstanding.toLocaleString('en-NG'));
+  set('cfDelivery',  '₦'+delivFees.toLocaleString('en-NG'));
+
+  const completedCount  = real.filter(o=>o.status==='Completed').length;
+  const pendingCount    = real.filter(o=>o.status==='Pending'||o.status==='Dispatched').length;
+  const delivPct        = real.length ? ((delivFees/(real.reduce((s,o)=>s+o.total,0)||1))*100).toFixed(1) : 0;
+
+  set('cfCollectedSub', `${completedCount} completed order${completedCount!==1?'s':''}`);
+  set('cfPendingSub',   `${pendingCount} order${pendingCount!==1?'s':''} awaiting collection`);
+  set('cfDeliverySub',  `${delivPct}% of total revenue`);
+
+  // Animate bars
+  requestAnimationFrame(() => {
+    const total = pipeline || 1;
+    setBarWidth('cfCollectedBar', (collected/total*100).toFixed(1));
+    setBarWidth('cfPendingBar',   (outstanding/total*100).toFixed(1));
+    setBarWidth('cfDeliveryBar',  Math.min((delivFees/(real.reduce((s,o)=>s+o.total,1))*100),100).toFixed(1));
+  });
+}
+
+function setBarWidth(id, pct) {
+  const el = document.getElementById(id);
+  if (el) el.style.width = pct + '%';
+}
+
+/* ════════════════════════════════════════
+   CHARTS (unchanged from original)
 ════════════════════════════════════════ */
 const PALETTE = {
-  gold:    'rgba(200,134,10,0.85)',
-  goldBg:  'rgba(200,134,10,0.12)',
-  green:   'rgba(58,122,44,0.85)',
-  greenBg: 'rgba(58,122,44,0.12)',
-  terra:   'rgba(201,79,29,0.85)',
-  blue:    'rgba(57,73,171,0.85)',
-  muted:   'rgba(122,112,96,0.6)',
-  border:  'rgba(228,223,212,1)',
+  gold:'rgba(200,134,10,0.85)',goldBg:'rgba(200,134,10,0.12)',
+  green:'rgba(58,122,44,0.85)',greenBg:'rgba(58,122,44,0.12)',
+  terra:'rgba(201,79,29,0.85)',blue:'rgba(57,73,171,0.85)',
+  muted:'rgba(122,112,96,0.6)',border:'rgba(228,223,212,1)',
 };
-
 Chart.defaults.font.family = "'Instrument Sans', sans-serif";
 Chart.defaults.color = '#7a7060';
 
 function renderCharts() {
-  renderRevenueChart();
-  renderPaymentChart();
-  renderProductBars();
-  renderStateList();
-  renderHourChart();
+  renderRevenueChart(); renderPaymentChart();
+  renderProductBars(); renderStateList(); renderHourChart();
 }
 
 function renderRevenueChart() {
-  const real = filtered.filter(o => !isTest(o));
-  const byDay = {};
-  real.forEach(o => {
-    const d = o.date.toISOString().slice(0,10);
-    byDay[d] = byDay[d] || { rev: 0, count: 0 };
-    byDay[d].rev   += o.total;
-    byDay[d].count += 1;
-  });
-  const labels = Object.keys(byDay).sort();
-  const revs   = labels.map(d => byDay[d].rev);
-  const counts = labels.map(d => byDay[d].count);
-  const display = labels.map(d => {
-    const dt = new Date(d + 'T12:00:00Z');
-    return dt.toLocaleDateString('en-NG', { day:'numeric', month:'short' });
-  });
-
+  const real=filtered.filter(o=>!isTest(o));
+  const byDay={};
+  real.forEach(o=>{const d=o.date.toISOString().slice(0,10);byDay[d]=byDay[d]||{rev:0,count:0};byDay[d].rev+=o.total;byDay[d].count+=1;});
+  const labels=Object.keys(byDay).sort();
+  const revs=labels.map(d=>byDay[d].rev);
+  const counts=labels.map(d=>byDay[d].count);
+  const display=labels.map(d=>{const dt=new Date(d+'T12:00:00Z');return dt.toLocaleDateString('en-NG',{day:'numeric',month:'short'});});
   destroyChart('revenueChart');
-  charts.revenue = new Chart(document.getElementById('revenueChart'), {
-    type: 'bar',
-    data: {
-      labels: display,
-      datasets: [
-        {
-          label: 'Revenue (₦)',
-          data: revs,
-          backgroundColor: PALETTE.goldBg,
-          borderColor: PALETTE.gold,
-          borderWidth: 2,
-          borderRadius: 6,
-          yAxisID: 'y',
-        },
-        {
-          label: 'Orders',
-          data: counts,
-          type: 'line',
-          borderColor: PALETTE.green,
-          backgroundColor: 'transparent',
-          borderWidth: 2.5,
-          pointBackgroundColor: PALETTE.green,
-          pointRadius: 5,
-          pointHoverRadius: 7,
-          tension: 0.4,
-          yAxisID: 'y1',
-        }
-      ]
-    },
-    options: {
-      responsive: true, maintainAspectRatio: false,
-      interaction: { mode: 'index', intersect: false },
-      plugins: {
-        legend: { display: false },
-        tooltip: {
-          backgroundColor: '#ffffff',
-          borderColor: PALETTE.border,
-          borderWidth: 1,
-          titleColor: '#0d1008',
-          bodyColor: '#7a7060',
-          padding: 12,
-          callbacks: {
-            label: ctx => ctx.datasetIndex === 0
-              ? '  Revenue: ₦' + ctx.parsed.y.toLocaleString('en-NG')
-              : '  Orders: ' + ctx.parsed.y
-          }
-        }
-      },
-      scales: {
-        x: { grid: { display: false }, border: { display: false }, ticks: { font: { size: 11 } } },
-        y: {
-          position: 'left', grid: { color: PALETTE.border },
-          border: { display: false, dash: [4,4] },
-          ticks: { font: { size: 11 }, callback: v => '₦' + (v>=1000 ? (v/1000).toFixed(0)+'k' : v) }
-        },
-        y1: {
-          position: 'right', grid: { display: false },
-          border: { display: false },
-          ticks: { font: { size: 11 }, stepSize: 1 }
-        }
-      }
-    }
+  charts.revenue=new Chart(document.getElementById('revenueChart'),{
+    type:'bar',
+    data:{labels:display,datasets:[
+      {label:'Revenue (₦)',data:revs,backgroundColor:PALETTE.goldBg,borderColor:PALETTE.gold,borderWidth:2,borderRadius:6,yAxisID:'y'},
+      {label:'Orders',data:counts,type:'line',borderColor:PALETTE.green,backgroundColor:'transparent',borderWidth:2.5,pointBackgroundColor:PALETTE.green,pointRadius:5,pointHoverRadius:7,tension:0.4,yAxisID:'y1'}
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
+      plugins:{legend:{display:false},tooltip:{backgroundColor:'#fff',borderColor:PALETTE.border,borderWidth:1,titleColor:'#0d1008',bodyColor:'#7a7060',padding:12,callbacks:{label:ctx=>ctx.datasetIndex===0?'  Revenue: ₦'+ctx.parsed.y.toLocaleString('en-NG'):'  Orders: '+ctx.parsed.y}}},
+      scales:{x:{grid:{display:false},border:{display:false},ticks:{font:{size:11}}},y:{position:'left',grid:{color:PALETTE.border},border:{display:false,dash:[4,4]},ticks:{font:{size:11},callback:v=>'₦'+(v>=1000?(v/1000).toFixed(0)+'k':v)}},y1:{position:'right',grid:{display:false},border:{display:false},ticks:{font:{size:11},stepSize:1}}}}
   });
 }
 
 function renderPaymentChart() {
-  const real = filtered.filter(o => !isTest(o));
-  const counts = {};
-  real.forEach(o => {
-    const m = (o.payment || 'Unknown').replace(' on Delivery','').replace(' (Online)','');
-    counts[m] = (counts[m]||0) + 1;
-  });
-  const labels = Object.keys(counts);
-  const data   = labels.map(l => counts[l]);
-  const colors = [PALETTE.gold, PALETTE.green, PALETTE.terra, PALETTE.blue, PALETTE.muted];
-
+  const real=filtered.filter(o=>!isTest(o));
+  const counts={};
+  real.forEach(o=>{const m=(o.payment||'Unknown').replace(' on Delivery','').replace(' (Online)','');counts[m]=(counts[m]||0)+1;});
+  const labels=Object.keys(counts);const data=labels.map(l=>counts[l]);
+  const colors=[PALETTE.gold,PALETTE.green,PALETTE.terra,PALETTE.blue,PALETTE.muted];
   destroyChart('paymentChart');
-  charts.payment = new Chart(document.getElementById('paymentChart'), {
-    type: 'doughnut',
-    data: {
-      labels,
-      datasets: [{ data, backgroundColor: colors.slice(0, labels.length), borderWidth: 3, borderColor: '#fff', hoverOffset: 6 }]
-    },
-    options: {
-      responsive: true, maintainAspectRatio: false,
-      cutout: '65%',
-      plugins: {
-        legend: {
-          position: 'bottom',
-          labels: { padding: 16, font: { size: 11 }, usePointStyle: true, pointStyleWidth: 8 }
-        },
-        tooltip: {
-          backgroundColor: '#fff', borderColor: PALETTE.border, borderWidth: 1,
-          titleColor: '#0d1008', bodyColor: '#7a7060', padding: 10,
-          callbacks: { label: ctx => `  ${ctx.label}: ${ctx.parsed} order${ctx.parsed!==1?'s':''}` }
-        }
-      }
-    }
+  charts.payment=new Chart(document.getElementById('paymentChart'),{
+    type:'doughnut',
+    data:{labels,datasets:[{data,backgroundColor:colors.slice(0,labels.length),borderWidth:3,borderColor:'#fff',hoverOffset:6}]},
+    options:{responsive:true,maintainAspectRatio:false,cutout:'65%',plugins:{legend:{position:'bottom',labels:{padding:16,font:{size:11},usePointStyle:true,pointStyleWidth:8}},tooltip:{backgroundColor:'#fff',borderColor:PALETTE.border,borderWidth:1,titleColor:'#0d1008',bodyColor:'#7a7060',padding:10,callbacks:{label:ctx=>`  ${ctx.label}: ${ctx.parsed} order${ctx.parsed!==1?'s':''}`}}}}
   });
 }
 
 function renderProductBars() {
-  const real = filtered.filter(o => !isTest(o));
-  const products = {};
-  real.forEach(o => {
-    const items = o.items.split(';');
-    items.forEach(item => {
-      item = item.trim();
-      const name = item.match(/Synthova Palm Oil - (\w+)/i)?.[0] || item.split('(')[0].trim();
-      const qty  = parseInt(item.match(/[x×](\d+)/i)?.[1] || '1');
-      const price = name.includes('150') ? 3000 : 1600;
-      if (!products[name]) products[name] = { units: 0, revenue: 0 };
-      products[name].units   += qty;
-      products[name].revenue += qty * price;
+  const real=filtered.filter(o=>!isTest(o));
+  const products={};
+  real.forEach(o=>{
+    const items=o.items.split(';');
+    items.forEach(item=>{
+      item=item.trim();
+      const name=item.match(/Synthova Palm Oil - (\w+)/i)?.[0]||item.split('(')[0].trim();
+      const qty=parseInt(item.match(/[x×](\d+)/i)?.[1]||'1');
+      const price=name.includes('150')?3000:1600;
+      if(!products[name])products[name]={units:0,revenue:0};
+      products[name].units+=qty;products[name].revenue+=qty*price;
     });
   });
-
-  const entries    = Object.entries(products).sort((a,b) => b[1].revenue - a[1].revenue);
-  const maxRevenue = Math.max(...entries.map(e => e[1].revenue), 1);
-  const colors     = [PALETTE.gold, PALETTE.green, PALETTE.terra, PALETTE.blue];
-
-  const container = document.getElementById('productBars');
-  container.innerHTML = entries.map(([name, data], i) => {
-    const pct   = (data.revenue / maxRevenue * 100).toFixed(1);
-    const short = name.replace('Synthova Palm Oil - ', '');
-    return `
-      <div class="product-bar-item">
-        <div class="product-bar-header">
-          <span class="product-bar-name">${short}</span>
-          <span class="product-bar-val">${data.units} units · ₦${data.revenue.toLocaleString('en-NG')}</span>
-        </div>
-        <div class="product-bar-track">
-          <div class="product-bar-fill" style="width:0%;background:${colors[i%colors.length]}" data-width="${pct}%"></div>
-        </div>
-      </div>`;
-  }).join('') || '<p style="color:var(--muted2);font-size:0.85rem;padding:12px 0">No product data</p>';
-
-  // Animate bars
-  requestAnimationFrame(() => {
-    document.querySelectorAll('.product-bar-fill').forEach(el => {
-      el.style.width = el.dataset.width;
-    });
-  });
+  const entries=Object.entries(products).sort((a,b)=>b[1].revenue-a[1].revenue);
+  const maxRev=Math.max(...entries.map(e=>e[1].revenue),1);
+  const colors=[PALETTE.gold,PALETTE.green,PALETTE.terra,PALETTE.blue];
+  const container=document.getElementById('productBars');
+  container.innerHTML=entries.map(([name,data],i)=>{
+    const pct=(data.revenue/maxRev*100).toFixed(1);
+    const short=name.replace('Synthova Palm Oil - ','');
+    return `<div class="product-bar-item"><div class="product-bar-header"><span class="product-bar-name">${short}</span><span class="product-bar-val">${data.units} units · ₦${data.revenue.toLocaleString('en-NG')}</span></div><div class="product-bar-track"><div class="product-bar-fill" style="width:0%;background:${colors[i%colors.length]}" data-width="${pct}%"></div></div></div>`;
+  }).join('')||'<p style="color:var(--muted2);font-size:0.85rem;padding:12px 0">No product data</p>';
+  requestAnimationFrame(()=>{document.querySelectorAll('.product-bar-fill').forEach(el=>{el.style.width=el.dataset.width;});});
 }
 
 function renderStateList() {
-  const real = filtered.filter(o => !isTest(o));
-  const states = {};
-  real.forEach(o => {
-    const s = (o.state || 'Unknown').trim();
-    states[s] = states[s] || { orders: 0, revenue: 0 };
-    states[s].orders++;
-    states[s].revenue += o.total;
-  });
-
-  const entries = Object.entries(states).sort((a,b) => b[1].revenue - a[1].revenue);
-  const container = document.getElementById('stateList');
-  container.innerHTML = entries.map(([state, data]) => `
-    <div class="state-row">
-      <div class="state-flag">${state.slice(0,2).toUpperCase()}</div>
-      <span class="state-name">${state}</span>
-      <span class="state-orders">${data.orders} order${data.orders!==1?'s':''}</span>
-      <span class="state-rev">₦${data.revenue.toLocaleString('en-NG')}</span>
-    </div>`).join('') || '<p style="color:var(--muted2);font-size:0.85rem;padding:12px 0">No data</p>';
+  const real=filtered.filter(o=>!isTest(o));
+  const states={};
+  real.forEach(o=>{const s=(o.state||'Unknown').trim();states[s]=states[s]||{orders:0,revenue:0};states[s].orders++;states[s].revenue+=o.total;});
+  const entries=Object.entries(states).sort((a,b)=>b[1].revenue-a[1].revenue);
+  document.getElementById('stateList').innerHTML=entries.map(([state,data])=>`<div class="state-row"><div class="state-flag">${state.slice(0,2).toUpperCase()}</div><span class="state-name">${state}</span><span class="state-orders">${data.orders} order${data.orders!==1?'s':''}</span><span class="state-rev">₦${data.revenue.toLocaleString('en-NG')}</span></div>`).join('')||'<p style="color:var(--muted2);font-size:0.85rem;padding:12px 0">No data</p>';
 }
 
 function renderHourChart() {
-  const real  = filtered.filter(o => !isTest(o));
-  const hours = new Array(24).fill(0);
-  real.forEach(o => { if (o.date) hours[o.date.getHours()]++; });
-  const labels = Array.from({length:24}, (_,i) => i===0?'12am':i<12?`${i}am`:i===12?'12pm':`${i-12}pm`);
-
+  const real=filtered.filter(o=>!isTest(o));
+  const hours=new Array(24).fill(0);
+  real.forEach(o=>{if(o.date)hours[o.date.getHours()]++;});
+  const labels=Array.from({length:24},(_,i)=>i===0?'12am':i<12?`${i}am`:i===12?'12pm':`${i-12}pm`);
   destroyChart('hourChart');
-  charts.hour = new Chart(document.getElementById('hourChart'), {
-    type: 'bar',
-    data: {
-      labels,
-      datasets: [{
-        data: hours,
-        backgroundColor: hours.map(v => v > 0 ? PALETTE.gold : PALETTE.goldBg),
-        borderRadius: 4, borderSkipped: false,
-      }]
-    },
-    options: {
-      responsive: true, maintainAspectRatio: false,
-      plugins: { legend: { display: false }, tooltip: {
-        backgroundColor: '#fff', borderColor: PALETTE.border, borderWidth: 1,
-        titleColor: '#0d1008', bodyColor: '#7a7060', padding: 8,
-        callbacks: { label: ctx => `  ${ctx.parsed.y} order${ctx.parsed.y!==1?'s':''}` }
-      }},
-      scales: {
-        x: { grid: { display: false }, border: { display: false },
-             ticks: { font: { size: 10 }, maxRotation: 0,
-               callback: (v,i) => [0,6,12,18,23].includes(i) ? labels[i] : '' }},
-        y: { grid: { color: PALETTE.border }, border: { display: false, dash: [4,4] },
-             ticks: { font: { size: 10 }, stepSize: 1 }, beginAtZero: true }
-      }
-    }
+  charts.hour=new Chart(document.getElementById('hourChart'),{
+    type:'bar',
+    data:{labels,datasets:[{data:hours,backgroundColor:hours.map(v=>v>0?PALETTE.gold:PALETTE.goldBg),borderRadius:4,borderSkipped:false}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{backgroundColor:'#fff',borderColor:PALETTE.border,borderWidth:1,titleColor:'#0d1008',bodyColor:'#7a7060',padding:8,callbacks:{label:ctx=>`  ${ctx.parsed.y} order${ctx.parsed.y!==1?'s':''}`}}},scales:{x:{grid:{display:false},border:{display:false},ticks:{font:{size:10},maxRotation:0,callback:(v,i)=>[0,6,12,18,23].includes(i)?labels[i]:''}},y:{grid:{color:PALETTE.border},border:{display:false,dash:[4,4]},ticks:{font:{size:10},stepSize:1},beginAtZero:true}}}
   });
 }
 
@@ -1275,141 +1221,376 @@ function renderHourChart() {
    ORDERS TABLE
 ════════════════════════════════════════ */
 function renderTable() {
-  const start = (currentPage - 1) * PAGE_SIZE;
-  const page  = filtered.slice(start, start + PAGE_SIZE);
-  const tbody = document.getElementById('ordersTableBody');
-
-  if (filtered.length === 0) {
-    tbody.innerHTML = `<tr class="empty-row"><td colspan="9">No orders match your filters</td></tr>`;
-    renderPagination();
-    set('tableInfo', '0 orders');
-    return;
-  }
-
-  tbody.innerHTML = page.map(o => {
-    const dateStr = o.date.toLocaleDateString('en-NG', { day:'numeric', month:'short', year:'numeric' });
-    const payClass = o.payment.toLowerCase().includes('paystack') ? 'pay-paystack'
-                   : o.payment.toLowerCase().includes('transfer')  ? 'pay-transfer'
-                   : o.payment.toLowerCase().includes('cash')       ? 'pay-cash'
-                   : 'pay-pos';
-    const statusClass = o.status === 'Completed' ? 'status-completed'
-                      : o.status === 'Cancelled'  ? 'status-cancelled'
-                      : isTest(o)                  ? 'status-test'
-                      : 'status-pending';
-    const statusLabel = isTest(o) ? 'Test' : o.status;
-    const shortItems  = o.items.replace(/Synthova Palm Oil - /gi, '').replace(/\s*;\s*/g, ' · ');
-
-    return `<tr>
-      <td><div class="order-id">${o.id}</div></td>
-      <td>
-        <div class="customer-name">${esc(o.name)}</div>
-        <div class="customer-phone">${o.phone || '—'}</div>
-      </td>
-      <td><div class="items-cell" title="${esc(o.items)}">${esc(shortItems)}</div></td>
-      <td><span class="amount">₦${o.total.toLocaleString('en-NG')}</span></td>
-      <td><span class="pay-badge ${payClass}">${o.payment.replace(' on Delivery','').replace(' (Online)','')}</span></td>
-      <td>${esc(o.state)}</td>
-      <td style="font-size:0.8rem;color:var(--muted)">${dateStr}</td>
-      <td><span class="status-pill ${statusClass}">${statusLabel}</span></td>
-      <td>
-        <button class="row-action" onclick="openModal('${esc(o.id)}','${esc(o.name)}','${esc(o.status)}')">
-          Update
-        </button>
-      </td>
-    </tr>`;
+  const start=(currentPage-1)*PAGE_SIZE;
+  const page=filtered.slice(start,start+PAGE_SIZE);
+  const tbody=document.getElementById('ordersTableBody');
+  if(filtered.length===0){tbody.innerHTML=`<tr class="empty-row"><td colspan="9">No orders match your filters</td></tr>`;renderPagination();set('tableInfo','0 orders');return;}
+  tbody.innerHTML=page.map(o=>{
+    const dateStr=o.date.toLocaleDateString('en-NG',{day:'numeric',month:'short',year:'numeric'});
+    const payClass=o.payment.toLowerCase().includes('paystack')?'pay-paystack':o.payment.toLowerCase().includes('transfer')?'pay-transfer':o.payment.toLowerCase().includes('cash')?'pay-cash':'pay-pos';
+    const statusClass=o.status==='Completed'?'status-completed':o.status==='Cancelled'?'status-cancelled':o.status==='Dispatched'?'status-dispatched':isTest(o)?'status-test':'status-pending';
+    const statusLabel=isTest(o)?'Test':o.status;
+    const shortItems=o.items.replace(/Synthova Palm Oil - /gi,'').replace(/\s*;\s*/g,' · ');
+    return `<tr><td><div class="order-id">${o.id}</div></td><td><div class="customer-name">${esc(o.name)}</div><div class="customer-phone">${o.phone||'—'}</div></td><td><div class="items-cell" title="${esc(o.items)}">${esc(shortItems)}</div></td><td><span class="amount">₦${o.total.toLocaleString('en-NG')}</span></td><td><span class="pay-badge ${payClass}">${o.payment.replace(' on Delivery','').replace(' (Online)','')}</span></td><td>${esc(o.state)}</td><td style="font-size:0.8rem;color:var(--muted)">${dateStr}</td><td><span class="status-pill ${statusClass}">${statusLabel}</span></td><td><button class="row-action" onclick="openModal('${esc(o.id)}','${esc(o.name)}','${esc(o.status)}')">Update</button></td></tr>`;
   }).join('');
-
-  const total = filtered.length;
-  const end   = Math.min(start + PAGE_SIZE, total);
-  set('tableInfo', `Showing ${start+1}–${end} of ${total} order${total!==1?'s':''}`);
+  const total=filtered.length,end=Math.min(start+PAGE_SIZE,total);
+  set('tableInfo',`Showing ${start+1}–${end} of ${total} order${total!==1?'s':''}`);
   renderPagination();
 }
 
 function renderPagination() {
-  const pages = Math.ceil(filtered.length / PAGE_SIZE);
-  const pg    = document.getElementById('pagination');
-  if (pages <= 1) { pg.innerHTML = ''; return; }
-
-  let html = '';
-  for (let i = 1; i <= pages; i++) {
-    html += `<button class="page-btn${i===currentPage?' active':''}" onclick="goPage(${i})">${i}</button>`;
-  }
-  pg.innerHTML = html;
+  const pages=Math.ceil(filtered.length/PAGE_SIZE);
+  const pg=document.getElementById('pagination');
+  if(pages<=1){pg.innerHTML='';return;}
+  let html='';
+  for(let i=1;i<=pages;i++) html+=`<button class="page-btn${i===currentPage?' active':''}" onclick="goPage(${i})">${i}</button>`;
+  pg.innerHTML=html;
 }
 
 function goPage(n) {
-  currentPage = n;
+  currentPage=n;
   renderTable();
-  document.querySelector('.table-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  document.querySelector('.table-card').scrollIntoView({behavior:'smooth',block:'start'});
 }
 
 /* ════════════════════════════════════════
    STATUS MODAL
 ════════════════════════════════════════ */
 function openModal(id, name, currentStatus) {
-  modalTarget = id;
-  selectedStatus = currentStatus;
-  set('modalOrderId', id);
-  set('modalCustomer', name);
-  document.querySelectorAll('.status-opt').forEach(o => {
-    o.classList.toggle('selected', o.dataset.val === currentStatus);
-  });
+  modalTarget=id; selectedStatus=currentStatus;
+  set('modalOrderId',id); set('modalCustomer',name);
+  document.querySelectorAll('.status-opt').forEach(o=>{o.classList.toggle('selected',o.dataset.val===currentStatus);});
   document.getElementById('modalBackdrop').classList.add('open');
 }
-
 function closeModal() {
   document.getElementById('modalBackdrop').classList.remove('open');
-  modalTarget = null; selectedStatus = null;
+  modalTarget=null; selectedStatus=null;
 }
-
 async function confirmStatus() {
-  if (!selectedStatus || !modalTarget) return;
-  const btn = document.getElementById('confirmBtn');
-  btn.disabled = true; btn.textContent = 'Updating…';
-
+  if(!selectedStatus||!modalTarget)return;
+  const btn=document.getElementById('confirmBtn');
+  btn.disabled=true; btn.textContent='Updating…';
   try {
-    await fetch(GAS_URL + '?action=updateStatus', {
-      method: 'POST',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ orderId: modalTarget, status: selectedStatus })
-    });
-  } catch(e) { /* GAS not set up yet — update locally */ }
-
-  // Update local state
-  const order = allOrders.find(o => o.id === modalTarget);
-  if (order) order.status = selectedStatus;
-
+    await fetch(GAS_URL+'?action=updateStatus',{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({orderId:modalTarget,status:selectedStatus})});
+  } catch(e){}
+  const order=allOrders.find(o=>o.id===modalTarget);
+  if(order) order.status=selectedStatus;
   closeModal();
   applyFilters();
-  btn.disabled = false; btn.textContent = 'Update Status';
+  // Refresh delivery tab if open
+  const delivTab=document.getElementById('tab-deliveries');
+  if(delivTab&&delivTab.classList.contains('active')) renderDeliveriesTab();
+  btn.disabled=false; btn.textContent='Update Status';
 }
 
-// Close modal on backdrop click
-document.getElementById('modalBackdrop').addEventListener('click', e => {
-  if (e.target === document.getElementById('modalBackdrop')) closeModal();
-});
+/* ════════════════════════════════════════
+   DELIVERY TAB (NEW)
+════════════════════════════════════════ */
+function getNextDeliverySlots(count) {
+  // Delivery days: 1=Monday, 3=Wednesday, 6=Saturday
+  const DELIVERY_DAYS = [1, 3, 6];
+  const CUTOFF_HOUR   = 20; // 8pm: orders after this go to next slot
+  const now = new Date();
+  const slots = [];
+
+  let cursor = new Date(now);
+  let i = 0;
+  while (slots.length < count && i < 30) {
+    i++;
+    cursor.setDate(cursor.getDate() + 1);
+    cursor.setHours(0, 0, 0, 0);
+    if (DELIVERY_DAYS.includes(cursor.getDay())) {
+      slots.push(new Date(cursor));
+    }
+  }
+  return slots;
+}
+
+function getAssignedSlot(orderDate, slots) {
+  const DELIVERY_DAYS = [1, 3, 6];
+  const CUTOFF_HOUR   = 20;
+  const d = new Date(orderDate);
+  const effectiveDate = new Date(d);
+  if (d.getHours() >= CUTOFF_HOUR) effectiveDate.setDate(d.getDate() + 1);
+  effectiveDate.setHours(0, 0, 0, 0);
+
+  // Find the next delivery day on or after effectiveDate
+  for (let i = 0; i <= 7; i++) {
+    const check = new Date(effectiveDate);
+    check.setDate(effectiveDate.getDate() + i);
+    if (DELIVERY_DAYS.includes(check.getDay())) {
+      return check.toDateString();
+    }
+  }
+  return null;
+}
+
+function renderDeliveriesTab() {
+  deliverySlots = getNextDeliverySlots(3);
+  const real = allOrders.filter(o => !isTest(o) && (o.status === 'Pending' || o.status === 'Dispatched'));
+
+  // Build slot cards
+  const container = document.getElementById('slotCards');
+  container.innerHTML = deliverySlots.map((slot, idx) => {
+    const slotKey = slot.toDateString();
+    const count   = real.filter(o => getAssignedSlot(o.date, deliverySlots) === slotKey).length;
+    const dayName = slot.toLocaleDateString('en-NG', { weekday: 'long' });
+    const dateStr = slot.toLocaleDateString('en-NG', { day: 'numeric', month: 'short', year: 'numeric' });
+    const isActive = idx === selectedSlotIdx;
+    const hasOrders = count > 0;
+    return `
+      <div class="slot-card ${isActive ? 'active' : ''} ${hasOrders ? 'has-orders' : ''}"
+           onclick="selectSlot(${idx})">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start">
+          <div>
+            <div class="slot-day">${dayName}</div>
+            <div class="slot-date">${dateStr}</div>
+          </div>
+          <div class="slot-indicator"></div>
+        </div>
+        <div class="slot-count">
+          <div>
+            <div class="slot-num">${count}</div>
+            <div class="slot-label">pending order${count !== 1 ? 's' : ''}</div>
+          </div>
+        </div>
+      </div>`;
+  }).join('');
+
+  renderManifest(selectedSlotIdx);
+}
+
+function selectSlot(idx) {
+  selectedSlotIdx = idx;
+  document.querySelectorAll('.slot-card').forEach((c, i) => {
+    c.classList.toggle('active', i === idx);
+  });
+  renderManifest(idx);
+}
+
+function renderManifest(idx) {
+  const slot    = deliverySlots[idx];
+  if (!slot) return;
+  const slotKey = slot.toDateString();
+  const dayName = slot.toLocaleDateString('en-NG', { weekday: 'long' });
+  const dateStr = slot.toLocaleDateString('en-NG', { day: 'numeric', month: 'long', year: 'numeric' });
+  const real    = allOrders.filter(o => !isTest(o) && (o.status === 'Pending' || o.status === 'Dispatched'));
+  const orders  = real.filter(o => getAssignedSlot(o.date, deliverySlots) === slotKey);
+
+  set('manifestTitle', `${dayName} — ${dateStr}`);
+  set('manifestSub',   `${orders.length} order${orders.length !== 1 ? 's' : ''} · Ugbowo, Benin City`);
+
+  const batchBtn = document.getElementById('batchDispatchBtn');
+  const pendingInSlot = orders.filter(o => o.status === 'Pending').length;
+  batchBtn.style.display = pendingInSlot > 0 ? 'flex' : 'none';
+
+  const body = document.getElementById('manifestBody');
+  if (!orders.length) {
+    body.innerHTML = '<div class="manifest-empty">No pending orders for this slot</div>';
+    return;
+  }
+
+  body.innerHTML = orders.map((o, i) => {
+    const statusClass = o.status === 'Dispatched' ? 'status-dispatched' : 'status-pending';
+    const shortItems  = o.items.replace(/Synthova Palm Oil - /gi,'').replace(/\s*;\s*/g,' · ');
+    const payShort    = o.payment.replace(' on Delivery','').replace(' (Online)','');
+    return `
+      <div class="manifest-item">
+        <div class="manifest-num">${i+1}</div>
+        <div class="manifest-customer">
+          <div class="manifest-name">${esc(o.name)}</div>
+          <div class="manifest-phone">${o.phone || '—'}</div>
+        </div>
+        <div class="manifest-address-text">${esc(o.address)}${o.city ? ', '+esc(o.city) : ''}</div>
+        <div class="manifest-items-text">${esc(shortItems)}</div>
+        <div class="manifest-amount">₦${o.total.toLocaleString('en-NG')}<br><span style="font-size:0.7rem;color:var(--muted);font-family:'Instrument Sans',sans-serif">${payShort}</span></div>
+        <div style="display:flex;align-items:center;gap:6px">
+          <span class="status-pill ${statusClass}">${o.status}</span>
+          <button class="row-action" onclick="openModal('${esc(o.id)}','${esc(o.name)}','${esc(o.status)}')">↗</button>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function batchDispatch() {
+  if (!deliverySlots[selectedSlotIdx]) return;
+  const slotKey = deliverySlots[selectedSlotIdx].toDateString();
+  const toDispatch = allOrders.filter(o =>
+    !isTest(o) && o.status === 'Pending' &&
+    getAssignedSlot(o.date, deliverySlots) === slotKey
+  );
+  if (!toDispatch.length) return;
+  if (!confirm(`Mark ${toDispatch.length} order${toDispatch.length!==1?'s':''} as Dispatched?`)) return;
+
+  toDispatch.forEach(o => {
+    o.status = 'Dispatched';
+    if (GAS_URL && !GAS_URL.includes('YOUR_DEPLOYED')) {
+      fetch(GAS_URL+'?action=updateStatus',{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({orderId:o.id,status:'Dispatched'})}).catch(()=>{});
+    }
+  });
+  renderDeliveriesTab();
+  updateTabBadges();
+}
+
+/* ════════════════════════════════════════
+   NEWSLETTER TAB (NEW)
+════════════════════════════════════════ */
+
+// JSONP for newsletter Apps Script (CORS-safe)
+function nlFetch(url) {
+  return new Promise((resolve, reject) => {
+    const cb = '__nl_' + Date.now();
+    window[cb] = (d) => { resolve(d); delete window[cb]; const s=document.getElementById(cb); if(s)s.remove(); };
+    const script = document.createElement('script');
+    script.id = cb;
+    script.src = url + (url.includes('?')? '&':'?') + 'callback=' + cb;
+    script.onerror = () => { reject(new Error('Network error')); delete window[cb]; };
+    setTimeout(() => { reject(new Error('Timeout')); delete window[cb]; }, 8000);
+    document.head.appendChild(script);
+  });
+}
+
+async function loadNlPosts() {
+  const tbody = document.getElementById('nlPostsTableBody');
+
+  if (!NEWSLETTER_SCRIPT_URL) {
+    tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;padding:32px;color:var(--muted2);font-size:0.84rem">Paste NEWSLETTER_SCRIPT_URL in config to manage posts</td></tr>`;
+    set('nlPostsCountLabel', 'Not connected');
+    set('subTotal', '—'); set('subActive', '—');
+    set('subCardSub', 'Connect NEWSLETTER_SCRIPT_URL to see subscribers');
+    return;
+  }
+
+  tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;padding:24px;color:var(--muted2)">Loading…</td></tr>`;
+  try {
+    const data = await nlFetch(NEWSLETTER_SCRIPT_URL + '?action=getAllPosts');
+    renderNlPosts(data.posts || []);
+    loadSubscribers();
+  } catch(e) {
+    tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;padding:24px;color:var(--terra);font-size:0.82rem">Failed to load posts. Check your NEWSLETTER_SCRIPT_URL and deployment settings.</td></tr>`;
+  }
+}
+
+function renderNlPosts(posts) {
+  const tbody = document.getElementById('nlPostsTableBody');
+  set('nlPostsCountLabel', `${posts.length} post${posts.length!==1?'s':''} total`);
+  if (!posts.length) {
+    tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;padding:32px;color:var(--muted2)">No posts yet. Publish your first above.</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = posts.map(p => {
+    const statusClass = (p.status||'').toLowerCase() === 'published' ? 'published' : 'draft';
+    return `<tr>
+      <td><div class="nl-post-issue">${esc(p.issue||'—')}</div></td>
+      <td><div class="nl-post-title">${esc(p.title||'—')}</div></td>
+      <td><div class="nl-post-date">${esc(p.date||'—')}</div></td>
+      <td style="font-family:'DM Mono',monospace;font-size:0.78rem">${p.likes||0}</td>
+      <td style="font-family:'DM Mono',monospace;font-size:0.78rem">${p.commentCount||0}</td>
+      <td><span class="nl-status ${statusClass}">${p.status||'draft'}</span></td>
+      <td>
+        <div style="display:flex;gap:4px">
+          <button class="nl-action" onclick="togglePostStatus('${esc(p.id)}','${esc(p.status||'draft')}')">
+            ${(p.status||'').toLowerCase()==='published' ? 'Unpublish' : 'Publish'}
+          </button>
+        </div>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+async function togglePostStatus(postId, currentStatus) {
+  if (!NEWSLETTER_SCRIPT_URL) return;
+  const newStatus = (currentStatus||'').toLowerCase() === 'published' ? 'draft' : 'published';
+  try {
+    await nlFetch(NEWSLETTER_SCRIPT_URL + '?action=updatePostStatus&postId=' + encodeURIComponent(postId) + '&status=' + newStatus);
+    loadNlPosts();
+  } catch(e) { alert('Failed to update status. Try again.'); }
+}
+
+async function loadSubscribers() {
+  if (!NEWSLETTER_SCRIPT_URL) return;
+  try {
+    const data = await nlFetch(NEWSLETTER_SCRIPT_URL + '?action=getSubscribers');
+    const subs   = data.subscribers || [];
+    const active = subs.filter(s => (s.active||'').toLowerCase() !== 'false').length;
+    set('subTotal', subs.length);
+    set('subActive', active);
+    set('subCardSub', `Last updated ${new Date().toLocaleTimeString('en-NG',{hour:'2-digit',minute:'2-digit'})}`);
+  } catch(e) { set('subCardSub', 'Could not load subscriber data'); }
+}
+
+async function publishPost() {
+  const issue   = (document.getElementById('nlIssue').value   || '').trim();
+  const title   = (document.getElementById('nlTitle').value   || '').trim();
+  const date    = (document.getElementById('nlDate').value    || '').trim();
+  const image   = (document.getElementById('nlImage').value   || '').trim();
+  const content = (document.getElementById('nlContent').value || '').trim();
+  const status  = document.getElementById('nlStatus').value;
+
+  const feedback = document.getElementById('nlFeedback');
+  const btn      = document.getElementById('nlSubmitBtn');
+
+  if (!title || !content) {
+    feedback.textContent = 'Title and content are required.';
+    feedback.className = 'nl-feedback err';
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = 'Publishing…';
+  feedback.textContent = '';
+  feedback.className = 'nl-feedback';
+
+  // Auto-generate a post ID
+  const postId = 'post_' + Date.now();
+  const formattedDate = date ? new Date(date).toLocaleDateString('en-US', {year:'numeric',month:'long',day:'numeric'}) : new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
+
+  if (!NEWSLETTER_SCRIPT_URL) {
+    // Demo mode feedback
+    setTimeout(() => {
+      feedback.textContent = '✓ Post saved (connect NEWSLETTER_SCRIPT_URL to push live)';
+      feedback.className = 'nl-feedback ok';
+      btn.disabled = false; btn.textContent = 'Publish Post →';
+    }, 600);
+    return;
+  }
+
+  try {
+    await nlFetch(
+      NEWSLETTER_SCRIPT_URL +
+      '?action=createPost' +
+      '&postId=' + encodeURIComponent(postId) +
+      '&issue=' + encodeURIComponent(issue) +
+      '&title=' + encodeURIComponent(title) +
+      '&date='  + encodeURIComponent(formattedDate) +
+      '&imageUrl=' + encodeURIComponent(image) +
+      '&content='  + encodeURIComponent(content) +
+      '&status='   + encodeURIComponent(status)
+    );
+    feedback.textContent = status === 'published' ? '✓ Published! It\'s live on The Drop.' : '✓ Saved as draft.';
+    feedback.className = 'nl-feedback ok';
+    // Clear form
+    ['nlIssue','nlTitle','nlImage','nlContent'].forEach(id => { const el=document.getElementById(id); if(el) el.value=''; });
+    document.getElementById('nlDate').value = new Date().toISOString().slice(0,10);
+    loadNlPosts();
+  } catch(e) {
+    feedback.textContent = 'Failed to publish. Check your newsletter backend.';
+    feedback.className = 'nl-feedback err';
+  }
+
+  btn.disabled = false; btn.textContent = 'Publish Post →';
+}
 
 /* ════════════════════════════════════════
    HELPERS
 ════════════════════════════════════════ */
-function set(id, val) {
-  const el = document.getElementById(id);
-  if (el) el.textContent = val;
-}
-
-function esc(str) {
-  return String(str || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-}
-
-function destroyChart(id) {
-  const existing = Chart.getChart(id);
-  if (existing) existing.destroy();
-}
-
+function set(id, val) { const el=document.getElementById(id); if(el) el.textContent=val; }
+function esc(str) { return String(str||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function destroyChart(id) { const e=Chart.getChart(id); if(e) e.destroy(); }
 function showLoading(show) {
-  document.getElementById('loadingOverlay').classList.toggle('hidden', !show);
-  document.getElementById('mainShell').style.display = show ? 'none' : 'block';
-  if (!show) document.getElementById('retryBtn').style.display = 'none';
+  document.getElementById('loadingOverlay').classList.toggle('hidden',!show);
+  document.getElementById('mainShell').style.display=show?'none':'block';
+  if(!show) document.getElementById('retryBtn').style.display='none';
 }
 </script>
 </body>
